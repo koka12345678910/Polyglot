@@ -1,0 +1,50 @@
+[
+  {
+    "id": "ja.n5.lesson.intro",
+    "level": "N5",
+    "kind": "grammar",
+    "title": "Знакомство: X は Y です",
+    "estimatedMinutes": 15,
+    "skillIds": ["ja.n5.skill.desu", "ja.n5.skill.particle-wa-topic", "ja.n5.skill.vocab-intro", "ja.n5.skill.kanji-basic"],
+    "wordIds": ["ja.n5.word.watashi", "ja.n5.word.gakusei", "ja.n5.word.sensei", "ja.n5.word.nihon", "ja.n5.word.nihonjin", "ja.n5.word.hito"],
+    "kanjiIds": ["ja.kanji.nichi", "ja.kanji.hon", "ja.kanji.hito", "ja.kanji.gaku", "ja.kanji.sei"],
+    "sections": [
+      { "kind": "goal", "body": "После урока вы сможете сказать, кто вы, и спросить, кто собеседник: **X は Y です**. Новые слова: 私, 学生, 先生, 日本, 日本人, 人." },
+      { "kind": "theory", "title": "Связка です", "body": "Японское предложение заканчивается сказуемым. Если сказуемое — существительное, после него ставится вежливая связка **です**.\n\n- 学生です — «(я) студент»\n- 学生じゃありません — «не студент»\n- 学生ですか — «студент?» (か превращает фразу в вопрос, знак вопроса не обязателен)\n\nПодлежащее часто опускают, если оно понятно из контекста." },
+      { "kind": "theory", "title": "Частица は — тема", "body": "**は** ставится после того, о чём говорим: 私は… — «что касается меня…».\n\nКак частица は читается **«ва»**, хотя в словах тот же знак читается «ха»." },
+      { "kind": "examples", "title": "Примеры", "items": [
+        { "ja": "{私|わたし}は{学生|がくせい}です。", "ru": "Я студент." },
+        { "ja": "{田中|たなか}さんは{先生|せんせい}です。", "ru": "Танака — учитель.", "note": "さん — вежливый суффикс к чужому имени; к своему не добавляют." },
+        { "ja": "{先生|せんせい}は{日本人|にほんじん}ですか。", "ru": "Учитель — японец?" },
+        { "ja": "いいえ、{日本人|にほんじん}じゃありません。", "ru": "Нет, не японец." }
+      ] },
+      { "kind": "practice", "mode": "guided", "exerciseIds": ["ja.n5.ex.desu-choice-1", "ja.n5.ex.wa-particle-1", "ja.n5.ex.desu-understand-1", "ja.n5.ex.vocab-intro-match", "ja.n5.ex.kanji-hito"] },
+      { "kind": "practice", "mode": "independent", "exerciseIds": ["ja.n5.ex.desu-reorder-1", "ja.n5.ex.desu-negative-1", "ja.n5.ex.reading-gakusei", "ja.n5.ex.kanji-gaku", "ja.n5.ex.reading-nihon", "ja.n5.ex.desu-translate-1", "ja.n5.ex.intro-speaking"] },
+      { "kind": "summary", "body": "**X は Y です** — «X — это Y». Отрицание: **じゃありません / ではありません**, вопрос: **ですか**. Слова урока добавлены в колоду карточек — повторяйте их в разделе «Карточки»." }
+    ]
+  },
+  {
+    "id": "ja.n5.lesson.food",
+    "level": "N5",
+    "kind": "grammar",
+    "title": "Еда: глаголы на ます и частица を",
+    "estimatedMinutes": 20,
+    "skillIds": ["ja.n5.skill.masu", "ja.n5.skill.particle-o-object", "ja.n5.skill.vocab-food", "ja.n5.skill.reading-dialogue"],
+    "wordIds": ["ja.n5.word.taberu", "ja.n5.word.nomu", "ja.n5.word.mizu", "ja.n5.word.pan", "ja.n5.word.gohan", "ja.n5.word.ocha"],
+    "kanjiIds": [],
+    "sections": [
+      { "kind": "goal", "body": "Научимся вежливо говорить, что вы едите и пьёте: **N を V-ます**. Новые слова: 食べる, 飲む, 水, パン, ごはん, お茶." },
+      { "kind": "theory", "title": "Вежливая форма ます", "body": "Глаголы в словаре стоят в словарной форме (食べる, 飲む). В вежливой речи используется **ます-форма**.\n\n- **Ichidan**: убираем る → 食べる → 食べ**ます**\n- **Godan**: последний слог в ряд «и» → 飲む → 飲**み**ます\n- Отрицание: ます → **ません**\n\nОдна и та же форма значит и «делаю (обычно)», и «сделаю»." },
+      { "kind": "theory", "title": "Частица を — объект", "body": "**を** ставится после того, что едят, пьют, читают: パン**を**食べます — «ем хлеб». Читается «о».\n\nГлагол всегда стоит в конце предложения." },
+      { "kind": "examples", "title": "Примеры", "items": [
+        { "ja": "{私|わたし}はパンを{食|た}べます。", "ru": "Я ем хлеб." },
+        { "ja": "{先生|せんせい}はお{茶|ちゃ}を{飲|の}みます。", "ru": "Учитель пьёт зелёный чай." },
+        { "ja": "{私|わたし}は{水|みず}を{飲|の}みません。", "ru": "Я не пью воду." },
+        { "ja": "ごはんを{食|た}べますか。", "ru": "Будете есть?" }
+      ] },
+      { "kind": "practice", "mode": "guided", "exerciseIds": ["ja.n5.ex.masu-conj-taberu", "ja.n5.ex.o-particle-1", "ja.n5.ex.vocab-food-match", "ja.n5.ex.masu-multi-1"] },
+      { "kind": "practice", "mode": "independent", "exerciseIds": ["ja.n5.ex.masu-conj-nomu", "ja.n5.ex.masu-conj-nomu-neg", "ja.n5.ex.o-particle-2", "ja.n5.ex.o-reorder-1", "ja.n5.ex.masu-fill-neg", "ja.n5.ex.masu-translate-ja-ru", "ja.n5.ex.reading-ocha", "ja.n5.ex.dialogue-q1", "ja.n5.ex.dialogue-q2", "ja.n5.ex.food-speaking"] },
+      { "kind": "summary", "body": "**N を V-ます** — вежливо о действии над объектом. Отрицание — **ません**. Ichidan теряет る, godan меняет последний слог на ряд «и»." }
+    ]
+  }
+]

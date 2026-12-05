@@ -1,0 +1,133 @@
+[
+  {
+    "id": "ja.n5.cat.grammar",
+    "languageId": "ja",
+    "level": "N5",
+    "kind": "category",
+    "category": "Грамматика",
+    "title": "Грамматика N5",
+    "description": "Базовые конструкции предложения."
+  },
+  {
+    "id": "ja.n5.cat.particles",
+    "languageId": "ja",
+    "level": "N5",
+    "kind": "category",
+    "category": "Частицы",
+    "title": "Частицы N5",
+    "description": "Каждая функция частицы — отдельный навык."
+  },
+  {
+    "id": "ja.n5.cat.vocab",
+    "languageId": "ja",
+    "level": "N5",
+    "kind": "category",
+    "category": "Лексика и письмо",
+    "title": "Лексика и кандзи N5",
+    "description": "Слова, чтения и иероглифы."
+  },
+  {
+    "id": "ja.n5.skill.desu",
+    "languageId": "ja",
+    "level": "N5",
+    "kind": "grammar",
+    "category": "Грамматика",
+    "parentId": "ja.n5.cat.grammar",
+    "title": "Связка です: «X — это Y»",
+    "description": "Утверждение, отрицание じゃありません и вопрос с か.",
+    "prerequisiteIds": [],
+    "lessonIds": ["ja.n5.lesson.intro"],
+    "dimensionSet": "grammar"
+  },
+  {
+    "id": "ja.n5.skill.particle-wa-topic",
+    "languageId": "ja",
+    "level": "N5",
+    "kind": "particle",
+    "category": "Частицы",
+    "parentId": "ja.n5.cat.particles",
+    "title": "は — тема высказывания",
+    "description": "Обозначает, о чём идёт речь. Читается «ва».",
+    "prerequisiteIds": [],
+    "lessonIds": ["ja.n5.lesson.intro"],
+    "dimensionSet": "grammar"
+  },
+  {
+    "id": "ja.n5.skill.masu",
+    "languageId": "ja",
+    "level": "N5",
+    "kind": "grammar",
+    "category": "Грамматика",
+    "parentId": "ja.n5.cat.grammar",
+    "title": "Вежливая форма глагола ます / ません",
+    "description": "Настоящее-будущее время, утверждение и отрицание.",
+    "prerequisiteIds": ["ja.n5.skill.desu"],
+    "lessonIds": ["ja.n5.lesson.food"],
+    "dimensionSet": "grammar"
+  },
+  {
+    "id": "ja.n5.skill.particle-o-object",
+    "languageId": "ja",
+    "level": "N5",
+    "kind": "particle",
+    "category": "Частицы",
+    "parentId": "ja.n5.cat.particles",
+    "title": "を — прямой объект действия",
+    "description": "Отмечает то, над чем совершается действие. Читается «о».",
+    "prerequisiteIds": ["ja.n5.skill.particle-wa-topic", "ja.n5.skill.masu"],
+    "lessonIds": ["ja.n5.lesson.food"],
+    "dimensionSet": "grammar"
+  },
+  {
+    "id": "ja.n5.skill.vocab-intro",
+    "languageId": "ja",
+    "level": "N5",
+    "kind": "vocab",
+    "category": "Лексика и письмо",
+    "parentId": "ja.n5.cat.vocab",
+    "title": "Слова: люди и знакомство",
+    "description": "私, 学生, 先生, 日本, 日本人, 人.",
+    "prerequisiteIds": [],
+    "lessonIds": ["ja.n5.lesson.intro"],
+    "dimensionSet": "word"
+  },
+  {
+    "id": "ja.n5.skill.vocab-food",
+    "languageId": "ja",
+    "level": "N5",
+    "kind": "vocab",
+    "category": "Лексика и письмо",
+    "parentId": "ja.n5.cat.vocab",
+    "title": "Слова: еда и напитки",
+    "description": "食べる, 飲む, 水, パン, ごはん, お茶.",
+    "prerequisiteIds": [],
+    "lessonIds": ["ja.n5.lesson.food"],
+    "dimensionSet": "word"
+  },
+  {
+    "id": "ja.n5.skill.kanji-basic",
+    "languageId": "ja",
+    "level": "N5",
+    "kind": "kanji",
+    "category": "Лексика и письмо",
+    "parentId": "ja.n5.cat.vocab",
+    "title": "Кандзи: 日 本 人 学 生",
+    "description": "Значения и чтения в словах урока.",
+    "prerequisiteIds": [],
+    "lessonIds": ["ja.n5.lesson.intro"],
+    "dimensionSet": "word"
+  },
+  {
+    "id": "ja.n5.skill.reading-dialogue",
+    "languageId": "ja",
+    "level": "N5",
+    "kind": "reading",
+    "category": "Чтение",
+    "parentId": "ja.n5.cat.vocab",
+    "title": "Чтение: короткий диалог",
+    "description": "Понимание простого диалога о еде.",
+    "prerequisiteIds": ["ja.n5.skill.masu"],
+    "lessonIds": ["ja.n5.lesson.food"],
+    "dimensionSet": "grammar"
+  }
+]

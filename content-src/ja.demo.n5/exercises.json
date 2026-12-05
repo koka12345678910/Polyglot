@@ -1,0 +1,331 @@
+[
+  {
+    "id": "ja.n5.ex.desu-choice-1", "type": "single_choice", "level": "N5", "difficulty": 1,
+    "skillIds": ["ja.n5.skill.desu", "ja.n5.skill.particle-wa-topic"],
+    "dimensions": ["recognition"],
+    "prompt": "Как сказать «Я студент»?",
+    "payload": { "options": [
+      { "id": "a", "text": "{私|わたし}は{学生|がくせい}です。" },
+      { "id": "b", "text": "{私|わたし}を{学生|がくせい}です。" },
+      { "id": "c", "text": "{私|わたし}は{学生|がくせい}ます。" }
+    ] },
+    "answerSpec": { "correctId": "a" },
+    "explanation": "Тема отмечается は, а существительное в роли сказуемого получает связку です. を отмечает объект действия, а ます присоединяется только к глаголам.",
+    "hint": "После существительного нужна связка, а не глагольное окончание.",
+    "sourceIds": ["ja.src.original"]
+  },
+  {
+    "id": "ja.n5.ex.wa-particle-1", "type": "particle_contrast", "level": "N5", "difficulty": 1,
+    "skillIds": ["ja.n5.skill.particle-wa-topic"],
+    "dimensions": ["recognition", "understanding"],
+    "prompt": "Выберите частицу.",
+    "payload": { "sentence": "{私|わたし}＿＿{学生|がくせい}です。", "translation": "Я студент.", "options": [
+      { "id": "wa", "text": "は" }, { "id": "o", "text": "を" }, { "id": "de", "text": "で" }
+    ] },
+    "answerSpec": { "correctIds": ["wa"] },
+    "explanation": "私 — тема высказывания («что касается меня»), поэтому は. を отмечает объект действия, で — место действия или средство.",
+    "sourceIds": ["ja.src.original"]
+  },
+  {
+    "id": "ja.n5.ex.desu-understand-1", "type": "single_choice", "level": "N5", "difficulty": 1,
+    "skillIds": ["ja.n5.skill.desu"],
+    "dimensions": ["understanding"],
+    "prompt": "Что означает предложение?",
+    "payload": { "context": "{田中|たなか}さんは{先生|せんせい}です。", "options": [
+      { "id": "a", "text": "Танака — учитель." },
+      { "id": "b", "text": "Танака — студент." },
+      { "id": "c", "text": "Танака — японец." }
+    ] },
+    "answerSpec": { "correctId": "a" },
+    "explanation": "先生 — «учитель». Конструкция X は Y です: «X — это Y».",
+    "sourceIds": ["ja.src.original"]
+  },
+  {
+    "id": "ja.n5.ex.vocab-intro-match", "type": "matching", "level": "N5", "difficulty": 1,
+    "skillIds": ["ja.n5.skill.vocab-intro"],
+    "dimensions": ["meaning"],
+    "prompt": "Соедините слово и значение.",
+    "payload": {
+      "left": [
+        { "id": "sensei", "text": "{先生|せんせい}" }, { "id": "gakusei", "text": "{学生|がくせい}" },
+        { "id": "nihonjin", "text": "{日本人|にほんじん}" }, { "id": "hito", "text": "{人|ひと}" }
+      ],
+      "right": [
+        { "id": "teacher", "text": "учитель" }, { "id": "student", "text": "студент" },
+        { "id": "japanese", "text": "японец" }, { "id": "person", "text": "человек" }
+      ]
+    },
+    "answerSpec": { "pairs": [["sensei", "teacher"], ["gakusei", "student"], ["nihonjin", "japanese"], ["hito", "person"]] },
+    "explanation": "先生 — учитель, 学生 — студент, 日本人 — японец/японка (日本 «Япония» + 人 «человек»), 人 — человек.",
+    "sourceIds": ["ja.src.original"]
+  },
+  {
+    "id": "ja.n5.ex.kanji-hito", "type": "kanji_recognition", "level": "N5", "difficulty": 1,
+    "skillIds": ["ja.n5.skill.kanji-basic"],
+    "dimensions": ["meaning"],
+    "prompt": "Что означает этот кандзи?",
+    "payload": { "kanji": "人", "options": [
+      { "id": "a", "text": "человек" }, { "id": "b", "text": "день" }, { "id": "c", "text": "книга, основа" }, { "id": "d", "text": "жизнь" }
+    ] },
+    "answerSpec": { "correctId": "a" },
+    "explanation": "人 — «человек». Читается ひと в слове 人 и ジン в слове 日本人.",
+    "sourceIds": ["ja.src.original"]
+  },
+  {
+    "id": "ja.n5.ex.desu-reorder-1", "type": "reorder", "level": "N5", "difficulty": 2,
+    "skillIds": ["ja.n5.skill.desu", "ja.n5.skill.particle-wa-topic"],
+    "dimensions": ["production"],
+    "prompt": "Составьте предложение: «Учитель — японец».",
+    "payload": { "tokens": [
+      { "id": "t1", "text": "{先生|せんせい}" }, { "id": "t2", "text": "は" }, { "id": "t3", "text": "{日本人|にほんじん}" }, { "id": "t4", "text": "です" }
+    ], "translation": "Учитель — японец." },
+    "answerSpec": { "orders": [["t1", "t2", "t3", "t4"]] },
+    "explanation": "Тема (先生) + は, затем сказуемое (日本人) + です. Порядок 日本人は先生です означал бы «Японец — учитель».",
+    "sourceIds": ["ja.src.original"]
+  },
+  {
+    "id": "ja.n5.ex.desu-negative-1", "type": "fill_blank", "level": "N5", "difficulty": 2,
+    "skillIds": ["ja.n5.skill.desu"],
+    "dimensions": ["production"],
+    "prompt": "Поставьте связку в вежливое отрицание.",
+    "payload": { "before": "{私|わたし}は{日本人|にほんじん}", "after": "。", "translation": "Я не японец." },
+    "answerSpec": { "accepted": ["じゃありません", "ではありません", "じゃないです", "ではないです"] },
+    "explanation": "Отрицание です: じゃありません (разговорное) или ではありません (более официальное). Варианты じゃないです / ではないです тоже вежливы и широко употребляются.",
+    "hint": "Начинается с じゃ… или では…",
+    "sourceIds": ["ja.src.original"]
+  },
+  {
+    "id": "ja.n5.ex.reading-gakusei", "type": "kana_typing", "level": "N5", "difficulty": 1,
+    "skillIds": ["ja.n5.skill.vocab-intro"],
+    "dimensions": ["reading"],
+    "prompt": "Напишите чтение хираганой (можно латиницей: gakusei).",
+    "payload": { "display": "学生" },
+    "answerSpec": { "accepted": ["がくせい"] },
+    "explanation": "学生 читается がくせい: 学 (ガク) + 生 (セイ). Долгий звук «э:» на письме передаётся как せい.",
+    "sourceIds": ["ja.src.original"]
+  },
+  {
+    "id": "ja.n5.ex.kanji-gaku", "type": "kanji_recognition", "level": "N5", "difficulty": 1,
+    "skillIds": ["ja.n5.skill.kanji-basic"],
+    "dimensions": ["meaning"],
+    "prompt": "Что означает этот кандзи?",
+    "payload": { "kanji": "学", "options": [
+      { "id": "a", "text": "учёба" }, { "id": "b", "text": "человек" }, { "id": "c", "text": "солнце, день" }, { "id": "d", "text": "жизнь" }
+    ] },
+    "answerSpec": { "correctId": "a" },
+    "explanation": "学 — «учёба, наука», как в слове 学生 «студент».",
+    "sourceIds": ["ja.src.original"]
+  },
+  {
+    "id": "ja.n5.ex.reading-nihon", "type": "kana_typing", "level": "N5", "difficulty": 1,
+    "skillIds": ["ja.n5.skill.vocab-intro", "ja.n5.skill.kanji-basic"],
+    "dimensions": ["reading"],
+    "prompt": "Напишите чтение хираганой.",
+    "payload": { "display": "日本" },
+    "answerSpec": { "accepted": ["にほん", "にっぽん"] },
+    "explanation": "Обычное чтение — にほん. Чтение にっぽん тоже правильное и встречается в официальном и спортивном контексте.",
+    "sourceIds": ["ja.src.original"]
+  },
+  {
+    "id": "ja.n5.ex.desu-translate-1", "type": "translation", "level": "N5", "difficulty": 3,
+    "skillIds": ["ja.n5.skill.desu", "ja.n5.skill.particle-wa-topic"],
+    "dimensions": ["production"],
+    "prompt": "Переведите на японский (кандзи или кана).",
+    "payload": { "text": "Учитель — японец.", "direction": "ru-ja" },
+    "answerSpec": { "accepted": ["先生は日本人です", "せんせいは日本人です", "先生はにほんじんです", "せんせいはにほんじんです"] },
+    "explanation": "先生は日本人です。 Тема 先生 + は, сказуемое 日本人 + です.",
+    "hint": "Шаблон: X は Y です。",
+    "sourceIds": ["ja.src.original"]
+  },
+  {
+    "id": "ja.n5.ex.intro-speaking", "type": "speaking_self", "level": "N5", "difficulty": 2,
+    "skillIds": ["ja.n5.skill.desu"],
+    "dimensions": ["production"],
+    "prompt": "Скажите вслух, затем сравните с образцом.",
+    "payload": {
+      "situation": "Вы впервые встречаете преподавателя. Представьтесь: назовите имя и скажите, что вы студент.",
+      "modelAnswers": ["はじめまして。アンナです。{学生|がくせい}です。よろしくおねがいします。", "はじめまして。{私|わたし}はイワンです。{学生|がくせい}です。"]
+    },
+    "answerSpec": { "selfAssessed": true },
+    "explanation": "はじめまして — «приятно познакомиться» (при первой встрече), よろしくおねがいします — устойчивая вежливая фраза «прошу любить и жаловать». Самооценка не влияет на объективный mastery.",
+    "sourceIds": ["ja.src.original"]
+  },
+
+  {
+    "id": "ja.n5.ex.masu-conj-taberu", "type": "conjugation", "level": "N5", "difficulty": 2,
+    "skillIds": ["ja.n5.skill.masu"],
+    "dimensions": ["production"],
+    "prompt": "Поставьте глагол в вежливую форму.",
+    "payload": { "base": "{食|た}べる", "baseReading": "たべる", "targetForm": "ます-форма (утверждение)" },
+    "answerSpec": { "accepted": ["食べます", "たべます"] },
+    "explanation": "食べる — ichidan: убираем る и добавляем ます → 食べます.",
+    "hint": "Ichidan-глагол: る отбрасывается.",
+    "sourceIds": ["ja.src.original"]
+  },
+  {
+    "id": "ja.n5.ex.o-particle-1", "type": "particle_contrast", "level": "N5", "difficulty": 1,
+    "skillIds": ["ja.n5.skill.particle-o-object"],
+    "dimensions": ["recognition", "understanding"],
+    "prompt": "Выберите частицу.",
+    "payload": { "sentence": "パン＿＿{食|た}べます。", "translation": "Ем хлеб.", "options": [
+      { "id": "o", "text": "を" }, { "id": "ga", "text": "が" }, { "id": "ni", "text": "に" }
+    ] },
+    "answerSpec": { "correctIds": ["o"] },
+    "explanation": "Хлеб — объект действия «есть», поэтому を. С が хлеб стал бы тем, кто ест; に обозначает направление, время или адресата.",
+    "sourceIds": ["ja.src.original"]
+  },
+  {
+    "id": "ja.n5.ex.vocab-food-match", "type": "matching", "level": "N5", "difficulty": 1,
+    "skillIds": ["ja.n5.skill.vocab-food"],
+    "dimensions": ["meaning"],
+    "prompt": "Соедините слово и значение.",
+    "payload": {
+      "left": [
+        { "id": "taberu", "text": "{食|た}べる" }, { "id": "nomu", "text": "{飲|の}む" },
+        { "id": "mizu", "text": "{水|みず}" }, { "id": "pan", "text": "パン" }
+      ],
+      "right": [
+        { "id": "eat", "text": "есть" }, { "id": "drink", "text": "пить" },
+        { "id": "water", "text": "вода" }, { "id": "bread", "text": "хлеб" }
+      ]
+    },
+    "answerSpec": { "pairs": [["taberu", "eat"], ["nomu", "drink"], ["mizu", "water"], ["pan", "bread"]] },
+    "explanation": "食べる — есть, 飲む — пить, 水 — вода, パン — хлеб (заимствование, записывается катаканой).",
+    "sourceIds": ["ja.src.original"]
+  },
+  {
+    "id": "ja.n5.ex.masu-multi-1", "type": "multiple_choice", "level": "N5", "difficulty": 2,
+    "skillIds": ["ja.n5.skill.masu", "ja.n5.skill.particle-o-object"],
+    "dimensions": ["recognition"],
+    "prompt": "Отметьте все грамматически верные предложения.",
+    "payload": { "options": [
+      { "id": "a", "text": "{私|わたし}はパンを{食|た}べます。" },
+      { "id": "b", "text": "{私|わたし}はパンを{食|た}べるます。" },
+      { "id": "c", "text": "{先生|せんせい}はお{茶|ちゃ}を{飲|の}みます。" },
+      { "id": "d", "text": "{私|わたし}を{学生|がくせい}です。" }
+    ] },
+    "answerSpec": { "correctIds": ["a", "c"] },
+    "explanation": "食べるます — ошибка: у ichidan-глаголов る убирается (食べます). 私を学生です — ошибка: тема отмечается は.",
+    "sourceIds": ["ja.src.original"]
+  },
+  {
+    "id": "ja.n5.ex.masu-conj-nomu", "type": "conjugation", "level": "N5", "difficulty": 2,
+    "skillIds": ["ja.n5.skill.masu"],
+    "dimensions": ["production"],
+    "prompt": "Поставьте глагол в вежливую форму.",
+    "payload": { "base": "{飲|の}む", "baseReading": "のむ", "targetForm": "ます-форма (утверждение)" },
+    "answerSpec": { "accepted": ["飲みます", "のみます"] },
+    "explanation": "飲む — godan: む переходит в み, затем ます → 飲みます.",
+    "hint": "Godan: последний слог в ряд «и».",
+    "sourceIds": ["ja.src.original"]
+  },
+  {
+    "id": "ja.n5.ex.masu-conj-nomu-neg", "type": "conjugation", "level": "N5", "difficulty": 3,
+    "skillIds": ["ja.n5.skill.masu"],
+    "dimensions": ["production"],
+    "prompt": "Поставьте глагол в вежливое отрицание.",
+    "payload": { "base": "{飲|の}む", "baseReading": "のむ", "targetForm": "ません-форма (отрицание)" },
+    "answerSpec": { "accepted": ["飲みません", "のみません"] },
+    "explanation": "飲みます → 飲みません: ます меняется на ません.",
+    "sourceIds": ["ja.src.original"]
+  },
+  {
+    "id": "ja.n5.ex.o-particle-2", "type": "particle_contrast", "level": "N5", "difficulty": 1,
+    "skillIds": ["ja.n5.skill.particle-o-object"],
+    "dimensions": ["recognition", "understanding"],
+    "prompt": "Выберите частицу.",
+    "payload": { "sentence": "お{茶|ちゃ}＿＿{飲|の}みます。", "translation": "Пью чай.", "options": [
+      { "id": "o", "text": "を" }, { "id": "ga", "text": "が" }, { "id": "he", "text": "へ" }
+    ] },
+    "answerSpec": { "correctIds": ["o"] },
+    "explanation": "Чай — объект действия «пить», поэтому を. へ обозначает направление движения.",
+    "sourceIds": ["ja.src.original"]
+  },
+  {
+    "id": "ja.n5.ex.o-reorder-1", "type": "reorder", "level": "N5", "difficulty": 2,
+    "skillIds": ["ja.n5.skill.particle-o-object", "ja.n5.skill.masu"],
+    "dimensions": ["production"],
+    "prompt": "Составьте предложение: «Я пью воду».",
+    "payload": { "tokens": [
+      { "id": "t1", "text": "{私|わたし}" }, { "id": "t2", "text": "は" }, { "id": "t3", "text": "{水|みず}" }, { "id": "t4", "text": "を" }, { "id": "t5", "text": "{飲|の}みます" }
+    ], "translation": "Я пью воду." },
+    "answerSpec": { "orders": [["t1", "t2", "t3", "t4", "t5"], ["t3", "t4", "t1", "t2", "t5"]] },
+    "explanation": "Нейтральный порядок: тема (私は) — объект (水を) — глагол. Порядок 水を私は飲みます тоже грамматичен, хотя звучит менее нейтрально; глагол в любом случае стоит в конце.",
+    "sourceIds": ["ja.src.original"]
+  },
+  {
+    "id": "ja.n5.ex.masu-fill-neg", "type": "fill_blank", "level": "N5", "difficulty": 2,
+    "skillIds": ["ja.n5.skill.masu"],
+    "dimensions": ["production"],
+    "prompt": "Впишите глагол «есть» в вежливом отрицании.",
+    "payload": { "before": "{私|わたし}はパンを", "after": "。", "translation": "Я не ем хлеб." },
+    "answerSpec": { "accepted": ["食べません", "たべません"] },
+    "explanation": "食べる → 食べます → 食べません.",
+    "hint": "…ません",
+    "sourceIds": ["ja.src.original"]
+  },
+  {
+    "id": "ja.n5.ex.masu-translate-ja-ru", "type": "translation", "level": "N5", "difficulty": 2,
+    "skillIds": ["ja.n5.skill.masu", "ja.n5.skill.particle-o-object"],
+    "dimensions": ["understanding"],
+    "prompt": "Переведите на русский.",
+    "payload": { "text": "{先生|せんせい}はお{茶|ちゃ}を{飲|の}みます。", "direction": "ja-ru" },
+    "answerSpec": { "accepted": [
+      "Учитель пьёт чай", "Учитель пьёт зелёный чай", "Учитель будет пить чай", "Учитель будет пить зелёный чай",
+      "Учительница пьёт чай", "Учительница пьёт зелёный чай", "Учительница будет пить чай", "Преподаватель пьёт чай"
+    ] },
+    "explanation": "先生 — учитель, お茶 — (зелёный) чай, を — объект, 飲みます — пьёт / будет пить.",
+    "sourceIds": ["ja.src.original"]
+  },
+  {
+    "id": "ja.n5.ex.reading-ocha", "type": "kana_typing", "level": "N5", "difficulty": 2,
+    "skillIds": ["ja.n5.skill.vocab-food"],
+    "dimensions": ["reading"],
+    "prompt": "Напишите чтение хираганой (можно латиницей: ocha).",
+    "payload": { "display": "お茶" },
+    "answerSpec": { "accepted": ["おちゃ"] },
+    "explanation": "お茶 — おちゃ: маленькое ゃ образует слог «тя». おちや (с большой や) — другое прочтение и ошибка.",
+    "sourceIds": ["ja.src.original"]
+  },
+  {
+    "id": "ja.n5.ex.dialogue-q1", "type": "reading_comprehension", "level": "N5", "difficulty": 2,
+    "skillIds": ["ja.n5.skill.reading-dialogue"],
+    "dimensions": ["understanding"],
+    "prompt": "Прочитайте диалог и ответьте.",
+    "payload": {
+      "passage": "A：アンナさんは{学生|がくせい}ですか。\nB：はい、{学生|がくせい}です。\nA：ごはんを{食|た}べますか。\nB：いいえ、ごはんは{食|た}べません。パンを{食|た}べます。",
+      "question": "Что будет есть Анна?",
+      "options": [{ "id": "a", "text": "хлеб" }, { "id": "b", "text": "рис" }, { "id": "c", "text": "ничего" }]
+    },
+    "answerSpec": { "correctId": "a" },
+    "explanation": "パンを食べます — «буду есть хлеб». ごはんは食べません — «рис не буду»; は здесь подчёркивает противопоставление.",
+    "sourceIds": ["ja.src.original"]
+  },
+  {
+    "id": "ja.n5.ex.dialogue-q2", "type": "reading_comprehension", "level": "N5", "difficulty": 1,
+    "skillIds": ["ja.n5.skill.reading-dialogue"],
+    "dimensions": ["understanding"],
+    "prompt": "Прочитайте диалог и ответьте.",
+    "payload": {
+      "passage": "A：アンナさんは{学生|がくせい}ですか。\nB：はい、{学生|がくせい}です。\nA：ごはんを{食|た}べますか。\nB：いいえ、ごはんは{食|た}べません。パンを{食|た}べます。",
+      "question": "Анна — студентка?",
+      "options": [{ "id": "a", "text": "Да" }, { "id": "b", "text": "Нет" }, { "id": "c", "text": "Из текста неизвестно" }]
+    },
+    "answerSpec": { "correctId": "a" },
+    "explanation": "На вопрос 学生ですか Анна отвечает はい、学生です — «да, студентка».",
+    "sourceIds": ["ja.src.original"]
+  },
+  {
+    "id": "ja.n5.ex.food-speaking", "type": "speaking_self", "level": "N5", "difficulty": 2,
+    "skillIds": ["ja.n5.skill.masu", "ja.n5.skill.particle-o-object"],
+    "dimensions": ["production"],
+    "prompt": "Скажите вслух, затем сравните с образцом.",
+    "payload": {
+      "situation": "Вас угощают. Вежливо скажите, что будете пить воду, а чай пить не будете.",
+      "modelAnswers": ["{水|みず}を{飲|の}みます。お{茶|ちゃ}は{飲|の}みません。"]
+    },
+    "answerSpec": { "selfAssessed": true },
+    "explanation": "お茶は飲みません: в отрицании объект часто отмечают は вместо を, чтобы противопоставить его другому («а вот чай — нет»).",
+    "sourceIds": ["ja.src.original"]
+  }
+]

@@ -1,0 +1,108 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Палитра: тёмный графит + приглушённое золото; светлая тема — бумага + тушь. */
+:root {
+  --c-bg: #f6f3ec;
+  --c-surface: #ffffff;
+  --c-surface-2: #efebe1;
+  --c-border: #d9d2c3;
+  --c-text: #1d1c1a;
+  --c-muted: #5c574d;
+  --c-gold: #8a6a1f;
+  --c-gold-soft: #f1e6c8;
+  --c-on-gold: #ffffff;
+  --c-ok: #1f7a43;
+  --c-ok-soft: #dcf1e3;
+  --c-bad: #b3261e;
+  --c-bad-soft: #f9dedc;
+  --c-info: #2856a3;
+  --font-ja: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', sans-serif;
+  color-scheme: light;
+}
+
+.dark {
+  --c-bg: #16171b;
+  --c-surface: #1f2026;
+  --c-surface-2: #282a31;
+  --c-border: #3a3c45;
+  --c-text: #ecebe6;
+  --c-muted: #a8a59c;
+  --c-gold: #d4b46a;
+  --c-gold-soft: #3a321f;
+  --c-on-gold: #16171b;
+  --c-ok: #6fcf97;
+  --c-ok-soft: #1d3326;
+  --c-bad: #f2938c;
+  --c-bad-soft: #3d2121;
+  --c-info: #8fb3f0;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-line: var(--c-border);
+  --color-ink: var(--c-text);
+  --color-muted: var(--c-muted);
+  --color-gold: var(--c-gold);
+  --color-gold-soft: var(--c-gold-soft);
+  --color-on-gold: var(--c-on-gold);
+  --color-ok: var(--c-ok);
+  --color-ok-soft: var(--c-ok-soft);
+  --color-bad: var(--c-bad);
+  --color-bad-soft: var(--c-bad-soft);
+  --color-info: var(--c-info);
+}
+
+html {
+  font-size: calc(16px * var(--font-scale, 1));
+  -webkit-text-size-adjust: 100%;
+  background: var(--c-bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+.ja,
+[lang='ja'] {
+  font-family: var(--font-ja);
+  line-height: 1.9;
+}
+
+ruby rt {
+  font-size: 0.55em;
+  color: var(--c-muted);
+}
+
+:focus-visible {
+  outline: 3px solid var(--c-gold);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.safe-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom), 0.5rem);
+}
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

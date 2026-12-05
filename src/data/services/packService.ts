@@ -1,0 +1,199 @@
+/**
+ * Импорт учебных пакетов: предварительный отчёт → проверка совместимости → atomic commit.
+ * При сбое транзакция откатывается, прежний пакет остаётся рабочим.
+ * Обновление сохраняет стабильные ID; исчезнувшие элементы помечаются retired.
+ */
+import { readPackArchive } from '@/content/archive'
+import type { PackData } from '@/content/schema'
+import { parsePackFiles, validatePack, type ValidationIssue, type ValidationReport } from '@/content/validate'
+import { sha256Hex } from '@/shared/lib/hash'
+import { CONTENT_TABLES, searchKeysFor } from '../db'
+import { defaultCtx, describeStorageError, type Ctx } from '../ctx'
+import type { InstalledPack, MediaRecord } from '../types'
+
+export type ImportAction = 'install' | 'update' | 'reinstall' | 'downgrade'
+
+export interface PreparedImport {
+  ok: boolean
+  action: ImportAction | null
+  data: PackData | null
+  media: Map<string, Uint8Array>
+  checksum: string
+  existing: InstalledPack | null
+  report: ValidationReport
+  sizeBytes: number
+}
+
+function cmpSemver(a: string, b: string): number {
+  const pa = a.split('.').map(Number)
+  const pb = b.split('.').map(Number)
+  for (let i = 0; i < 3; i++) {
+    const d = (pa[i] ?? 0) - (pb[i] ?? 0)
+    if (d !== 0) return d
+  }
+  return 0
+}
+
+/** Все ID контента из других установленных пакетов (для ссылок через requires). */
+async function externalIds(ctx: Ctx, excludePackId: string): Promise<Set<string>> {
+  const ids = new Set<string>()
+  const { db } = ctx
+  for (const t of [db.skills, db.words, db.kanji, db.lessons, db.exercises, db.grammar, db.particles, db.sources, db.media, db.exams] as const) {
+    await (t as typeof db.skills).each((r) => {
+      if (r.packId !== excludePackId) ids.add(r.id)
+    })
+  }
+  return ids
+}
+
+export async function prepareImport(bytes: Uint8Array, ctx: Ctx = defaultCtx()): Promise<PreparedImport> {
+  const checksum = await sha256Hex(bytes)
+  const fail = (issues: ValidationIssue[]): PreparedImport => ({
+    ok: false,
+    action: null,
+    data: null,
+    media: new Map(),
+    checksum,
+    existing: null,
+    report: { ok: false, issues, stats: {} },
+    sizeBytes: bytes.byteLength,
+  })
+
+  const raw = await readPackArchive(bytes)
+  if (raw.issues.some((i) => i.level === 'error')) return fail(raw.issues)
+  const parsed = parsePackFiles({ manifest: raw.manifest, files: raw.files })
+  if (!parsed.data) return fail([...raw.issues, ...parsed.issues])
+  const data = parsed.data
+
+  const ext = await externalIds(ctx, data.manifest.id)
+  const report = validatePack(data, { externalIds: ext, mediaPaths: new Set(raw.media.keys()) })
+  report.issues.unshift(...raw.issues, ...parsed.issues)
+
+  // Зависимости между пакетами
+  for (const req of data.manifest.requires) {
+    const dep = await ctx.db.packs.get(req.id)
+    if (!dep) report.issues.push({ level: 'error', code: 'requires', message: `Требуется пакет ${req.id}, он не установлен` })
+    else if (req.minVersion && cmpSemver(dep.version, req.minVersion) < 0)
+      report.issues.push({ level: 'error', code: 'requires', message: `Требуется ${req.id} ≥ ${req.minVersion}, установлен ${dep.version}` })
+  }
+  // Язык должен быть известен: из этого пакета или ранее установленного
+  if (!data.manifest.language && !(await ctx.db.languages.get(data.manifest.languageId))) {
+    report.issues.push({ level: 'error', code: 'language', message: `Язык ${data.manifest.languageId} не описан (manifest.language)` })
+  }
+  report.ok = !report.issues.some((i) => i.level === 'error')
+
+  const existing = (await ctx.db.packs.get(data.manifest.id)) ?? null
+  let action: ImportAction = 'install'
+  if (existing) {
+    const c = cmpSemver(data.manifest.version, existing.version)
+    action = c > 0 ? 'update' : c < 0 ? 'downgrade' : 'reinstall'
+  }
+  return { ok: report.ok, action, data, media: raw.media, checksum, existing, report, sizeBytes: bytes.byteLength }
+}
+
+export interface CommitResult {
+  ok: boolean
+  message: string
+  retired: number
+}
+
+export async function commitImport(prep: PreparedImport, ctx: Ctx = defaultCtx()): Promise<CommitResult> {
+  if (!prep.ok || !prep.data) return { ok: false, message: 'Пакет не прошёл проверку', retired: 0 }
+  const { db, clock } = ctx
+  const data = prep.data
+  const packId = data.manifest.id
+  const now = clock.now().toISOString()
+  let retired = 0
+
+  const tag = <T extends { id: string }>(items: T[]) => items.map((it) => ({ ...it, packId }))
+
+  try {
+    await db.transaction('rw', CONTENT_TABLES.map((t) => db.table(t)), async () => {
+      // Пометить retired то, что исчезло из новой версии (без каскадного удаления).
+      const retire = async (table: string, newIds: Set<string>) => {
+        const old = await db.table(table).where('packId').equals(packId).primaryKeys()
+        for (const id of old as string[]) {
+          if (!newIds.has(id)) {
+            await db.table(table).update(id, { retired: true })
+            retired++
+          }
+        }
+      }
+      const sets: [string, { id: string }[]][] = [
+        ['skills', data.skills],
+        ['grammar', data.grammar],
+        ['particles', data.particles],
+        ['words', data.words],
+        ['kanji', data.kanji],
+        ['lessons', data.lessons],
+        ['exercises', data.exercises],
+        ['topics', data.topics],
+        ['exams', data.exams],
+        ['sources', data.sources],
+      ]
+      for (const [table, items] of sets) await retire(table, new Set(items.map((i) => i.id)))
+
+      await db.skills.bulkPut(tag(data.skills))
+      await db.grammar.bulkPut(tag(data.grammar))
+      await db.particles.bulkPut(tag(data.particles))
+      await db.words.bulkPut(
+        tag(data.words).map((w) => ({ ...w, searchKeys: searchKeysFor(w.spelling, w.reading, w.romaji, ...w.senses.map((s) => s.ru)) })),
+      )
+      await db.kanji.bulkPut(
+        tag(data.kanji).map((k) => ({ ...k, searchKeys: searchKeysFor(k.character, ...k.onyomi, ...k.kunyomi, ...k.meaningsRu) })),
+      )
+      await db.lessons.bulkPut(tag(data.lessons))
+      await db.exercises.bulkPut(tag(data.exercises))
+      await db.topics.bulkPut(tag(data.topics))
+      await db.exams.bulkPut(tag(data.exams))
+      await db.sources.bulkPut(tag(data.sources))
+
+      const mediaRecords: MediaRecord[] = data.media.map((m) => {
+        const bytes = prep.media.get(m.path)
+        return {
+          id: m.id,
+          packId,
+          path: m.path,
+          mime: m.mime,
+          bytes: m.bytes,
+          sha256: m.sha256,
+          sourceId: m.sourceId,
+          license: m.license,
+          synthetic: m.synthetic,
+          blob: bytes ? new Blob([bytes as BlobPart], { type: m.mime }) : null,
+        }
+      })
+      await db.media.bulkPut(mediaRecords)
+
+      if (data.manifest.language) await db.languages.put(data.manifest.language)
+      await db.packs.put({
+        id: packId,
+        languageId: data.manifest.languageId,
+        version: data.manifest.version,
+        schemaVersion: data.manifest.schemaVersion,
+        checksum: prep.checksum,
+        title: data.manifest.title,
+        levels: data.manifest.levels,
+        demo: data.manifest.demo ?? false,
+        installedAt: prep.existing?.installedAt ?? now,
+        updatedAt: now,
+        licenses: data.manifest.licenses,
+      })
+    })
+  } catch (e) {
+    return { ok: false, message: describeStorageError(e), retired: 0 }
+  }
+  const verb = prep.action === 'update' ? 'обновлён' : prep.action === 'reinstall' ? 'переустановлен' : 'установлен'
+  return { ok: true, message: `Пакет «${data.manifest.title}» ${verb} (v${data.manifest.version})`, retired }
+}
+
+/** Проверка наличия медиа пакета (для показа отсутствующего аудио). */
+export async function missingMedia(ctx: Ctx = defaultCtx()): Promise<MediaRecord[]> {
+  return ctx.db.media.filter((m) => !m.blob).toArray()
+}
+
+export async function fetchPack(url: string): Promise<Uint8Array> {
+  const res = await fetch(url, { cache: 'no-cache' })
+  if (!res.ok) throw new Error(`Не удалось скачать пакет (HTTP ${res.status})`)
+  return new Uint8Array(await res.arrayBuffer())
+}

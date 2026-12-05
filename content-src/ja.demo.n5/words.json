@@ -1,0 +1,93 @@
+[
+  {
+    "id": "ja.n5.word.watashi", "languageId": "ja", "level": "N5",
+    "spelling": "私", "reading": "わたし", "romaji": "watashi",
+    "senses": [{ "ru": "я" }], "pos": ["местоимение"],
+    "examples": [{ "ja": "{私|わたし}は{学生|がくせい}です。", "ru": "Я студент." }],
+    "tags": ["люди"], "sourceIds": ["ja.src.original"]
+  },
+  {
+    "id": "ja.n5.word.gakusei", "languageId": "ja", "level": "N5",
+    "spelling": "学生", "reading": "がくせい", "romaji": "gakusei",
+    "senses": [{ "ru": "студент, учащийся" }], "pos": ["существительное"],
+    "kanjiIds": ["ja.kanji.gaku", "ja.kanji.sei"],
+    "examples": [{ "ja": "アンナさんは{学生|がくせい}です。", "ru": "Анна — студентка." }],
+    "tags": ["люди"], "sourceIds": ["ja.src.original"]
+  },
+  {
+    "id": "ja.n5.word.sensei", "languageId": "ja", "level": "N5",
+    "spelling": "先生", "reading": "せんせい", "romaji": "sensei",
+    "senses": [{ "ru": "учитель, преподаватель", "note": "также вежливое обращение к врачу и т. п.; о себе не говорят" }],
+    "pos": ["существительное"],
+    "kanjiIds": ["ja.kanji.sei"],
+    "examples": [{ "ja": "{田中|たなか}さんは{先生|せんせい}です。", "ru": "Танака — учитель." }],
+    "tags": ["люди"], "sourceIds": ["ja.src.original"]
+  },
+  {
+    "id": "ja.n5.word.nihon", "languageId": "ja", "level": "N5",
+    "spelling": "日本", "reading": "にほん", "romaji": "nihon",
+    "senses": [{ "ru": "Япония", "note": "встречается и чтение にっぽん" }], "pos": ["имя собственное"],
+    "kanjiIds": ["ja.kanji.nichi", "ja.kanji.hon"],
+    "examples": [{ "ja": "ここは{日本|にほん}です。", "ru": "Здесь Япония." }],
+    "tags": ["страны"], "sourceIds": ["ja.src.original"]
+  },
+  {
+    "id": "ja.n5.word.nihonjin", "languageId": "ja", "level": "N5",
+    "spelling": "日本人", "reading": "にほんじん", "romaji": "nihonjin",
+    "senses": [{ "ru": "японец, японка" }], "pos": ["существительное"],
+    "kanjiIds": ["ja.kanji.nichi", "ja.kanji.hon", "ja.kanji.hito"],
+    "examples": [{ "ja": "{先生|せんせい}は{日本人|にほんじん}です。", "ru": "Учитель — японец." }],
+    "tags": ["люди", "страны"], "sourceIds": ["ja.src.original"]
+  },
+  {
+    "id": "ja.n5.word.hito", "languageId": "ja", "level": "N5",
+    "spelling": "人", "reading": "ひと", "romaji": "hito",
+    "senses": [{ "ru": "человек" }], "pos": ["существительное"],
+    "kanjiIds": ["ja.kanji.hito"],
+    "examples": [{ "ja": "あの{人|ひと}は{先生|せんせい}です。", "ru": "Тот человек — учитель." }],
+    "tags": ["люди"], "sourceIds": ["ja.src.original"]
+  },
+  {
+    "id": "ja.n5.word.taberu", "languageId": "ja", "level": "N5",
+    "spelling": "食べる", "reading": "たべる", "romaji": "taberu",
+    "senses": [{ "ru": "есть, кушать" }], "pos": ["глагол", "ichidan", "переходный"],
+    "examples": [{ "ja": "パンを{食|た}べます。", "ru": "Ем хлеб." }],
+    "tags": ["еда"], "sourceIds": ["ja.src.original"]
+  },
+  {
+    "id": "ja.n5.word.nomu", "languageId": "ja", "level": "N5",
+    "spelling": "飲む", "reading": "のむ", "romaji": "nomu",
+    "senses": [{ "ru": "пить", "note": "также «принимать (лекарство)»" }], "pos": ["глагол", "godan", "переходный"],
+    "examples": [{ "ja": "{水|みず}を{飲|の}みます。", "ru": "Пью воду." }],
+    "tags": ["еда"], "sourceIds": ["ja.src.original"]
+  },
+  {
+    "id": "ja.n5.word.mizu", "languageId": "ja", "level": "N5",
+    "spelling": "水", "reading": "みず", "romaji": "mizu",
+    "senses": [{ "ru": "вода", "note": "обычно холодная; горячая вода — お湯" }], "pos": ["существительное"],
+    "examples": [{ "ja": "{水|みず}を{飲|の}みます。", "ru": "Пью воду." }],
+    "tags": ["еда"], "sourceIds": ["ja.src.original"]
+  },
+  {
+    "id": "ja.n5.word.pan", "languageId": "ja", "level": "N5",
+    "spelling": "パン", "reading": "パン", "romaji": "pan",
+    "senses": [{ "ru": "хлеб; булочка" }], "pos": ["существительное"],
+    "examples": [{ "ja": "{私|わたし}はパンを{食|た}べます。", "ru": "Я ем хлеб." }],
+    "tags": ["еда"], "sourceIds": ["ja.src.original"]
+  },
+  {
+    "id": "ja.n5.word.gohan", "languageId": "ja", "level": "N5",
+    "spelling": "ごはん", "reading": "ごはん", "romaji": "gohan",
+    "senses": [{ "ru": "варёный рис" }, { "ru": "еда, трапеза", "note": "например, {朝|あさ}ごはん — завтрак" }],
+    "pos": ["существительное"],
+    "examples": [{ "ja": "ごはんを{食|た}べますか。", "ru": "Будете есть?" }],
+    "tags": ["еда"], "sourceIds": ["ja.src.original"]
+  },
+  {
+    "id": "ja.n5.word.ocha", "languageId": "ja", "level": "N5",
+    "spelling": "お茶", "reading": "おちゃ", "romaji": "ocha",
+    "senses": [{ "ru": "чай (обычно зелёный японский)" }], "pos": ["существительное"],
+    "examples": [{ "ja": "お{茶|ちゃ}を{飲|の}みます。", "ru": "Пью чай." }],
+    "tags": ["еда"], "sourceIds": ["ja.src.original"]
+  }
+]
