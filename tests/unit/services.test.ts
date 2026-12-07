@@ -169,7 +169,7 @@ describe('Пакеты', () => {
     await installDemo(ctx)
     const wordsBefore = await db.words.count()
     const bad = await demoPackZip((files, manifest) => {
-      manifest.version = '0.2.0'
+      manifest.version = '0.3.0'
       ;(files['skills.json'] as { id: string; prerequisiteIds?: string[] }[])[3]!.prerequisiteIds = ['ja.n5.skill.masu']
       ;(files['words.json'] as unknown[]).splice(0, 5)
     })
@@ -177,7 +177,7 @@ describe('Пакеты', () => {
     expect(prep.ok).toBe(false)
     expect((await commitImport(prep, ctx)).ok).toBe(false)
     expect(await db.words.count()).toBe(wordsBefore)
-    expect((await db.packs.get('ja.demo.n5'))!.version).toBe('0.1.0')
+    expect((await db.packs.get('ja.demo.n5'))!.version).toBe('0.2.0')
   })
 
   it('T10: обновление со стабильными ID сохраняет прогресс и заметки; удалённое → retired', async () => {
@@ -192,7 +192,7 @@ describe('Пакеты', () => {
 
     const prep = await prepareImport(
       await demoPackZip((files, manifest) => {
-        manifest.version = '0.2.0'
+        manifest.version = '0.3.0'
         const gone = 'ja.n5.word.gohan'
         files['words.json'] = (files['words.json'] as { id: string }[]).filter((w) => w.id !== gone)
         for (const key of ['lessons.json', 'topics.json']) {

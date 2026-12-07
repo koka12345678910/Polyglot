@@ -108,6 +108,9 @@ export default function ProfilePage() {
         </Card>
       )}
       <div className="grid gap-2">
+        <LinkButton to="/exams">Экзамены и готовность к уровню</LinkButton>
+        <LinkButton to="/campaign">Кампания: главы</LinkButton>
+        <LinkButton to="/skills?view=graph">Граф навыков</LinkButton>
         <LinkButton to="/mistakes">Журнал ошибок</LinkButton>
         <LinkButton to="/settings">Настройки, контент и резервная копия</LinkButton>
       </div>

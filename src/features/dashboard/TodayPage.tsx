@@ -2,17 +2,20 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { MODE_INFO, type SessionMode } from '@/domain/learning/plan'
-import { isUnlocked } from '@/domain/mastery/dag'
+import { questTemplate } from '@/domain/rpg/quests'
 import { levelFromTotalXp, rankForLevel } from '@/domain/rpg/xp'
 import { getDb } from '@/data/db'
 import { todayCounts } from '@/data/services/cardService'
 import { currentTopic, getOrCreateTodayPlan, completedLessonIds } from '@/data/services/planService'
+import { lessonUnlocks } from '@/data/services/campaignService'
+import { findDiagnostic, skipDiagnostic } from '@/data/services/examService'
+import { refreshTodayQuests } from '@/data/services/questService'
 import { updateProfile } from '@/data/services/profileService'
 import { totalXp } from '@/data/services/xpService'
 import { backupReminderDue } from '@/data/services/backupService'
-import type { DailyPlanRecord } from '@/data/types'
+import type { DailyPlanRecord, QuestRecord } from '@/data/types'
 import { useProfile } from '@/app/profileContext'
-import { Badge, Card, ErrorBox, LinkButton, Loading, Notice, Page, ProgressBar } from '@/shared/ui/kit'
+import { Badge, Button, Card, ErrorBox, LinkButton, Loading, Notice, Page, ProgressBar } from '@/shared/ui/kit'
 import { WelcomeCard } from './WelcomeCard'
 
 export default function TodayPage() {
@@ -68,6 +71,8 @@ export default function TodayPage() {
         </Notice>
       )}
 
+      <DiagnosticInvite />
+
       <ModePicker mode={profile.sessionMode} onChange={(m) => void updateProfile(profile.id, { sessionMode: m })} />
 
       <ContinueLesson profileId={profile.id} />
@@ -92,8 +97,12 @@ export default function TodayPage() {
         )}
       </Card>
 
+      <QuestsCard />
       <ChapterCard />
       <MistakesLink profileId={profile.id} />
+      <LinkButton to="/exams" className="w-full">
+        Экзамены и готовность
+      </LinkButton>
     </Page>
   )
 }
@@ -196,18 +205,10 @@ function ChapterCard() {
     const db = getDb()
     const topic = await currentTopic(profile)
     if (!topic) return null
-    const lessons = (await db.lessons.bulkGet(topic.lessonIds)).filter((l) => !!l && !l.retired)
+    const lessons = (await db.lessons.bulkGet(topic.lessonIds)).filter((l): l is NonNullable<typeof l> => !!l && !l.retired)
     const done = await completedLessonIds(profile.id)
-    const progress = await db.skillProgress.where('profileId').equals(profile.id).toArray()
-    const levelOf = (skillId: string) => progress.find((p) => p.skillId === skillId)?.masteryLevel ?? 0
-    const skills = await db.skills.toArray()
-    const skillById = new Map(skills.map((s) => [s.id, s]))
-    const rows = lessons.map((l) => {
-      // Prerequisites вне самого урока
-      const prereqs = [...new Set(l!.skillIds.flatMap((sid) => skillById.get(sid)?.prerequisiteIds ?? []))].filter((p) => !l!.skillIds.includes(p))
-      const unlocked = isUnlocked({ id: l!.id, prerequisiteIds: prereqs }, levelOf)
-      return { lesson: l!, done: done.has(l!.id), unlocked }
-    })
+    const unlocks = await lessonUnlocks(profile.id, lessons)
+    const rows = lessons.map((l) => ({ lesson: l, done: done.has(l.id), unlocked: unlocks.get(l.id) ?? true }))
     const all = (await db.topics.toArray()).filter((t) => !t.retired).length
     return { topic, rows, topicsTotal: all }
   }, [profile])
@@ -242,6 +243,82 @@ function ChapterCard() {
           </li>
         ))}
       </ul>
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        <LinkButton to={`/campaign/${data.topic.id}`} variant="secondary">
+          Этапы главы
+        </LinkButton>
+        <LinkButton to="/campaign" variant="ghost">
+          Все главы
+        </LinkButton>
+      </div>
+    </Card>
+  )
+}
+
+function DiagnosticInvite() {
+  const profile = useProfile()
+  const [error, setError] = useState<string | null>(null)
+  const diag = useLiveQuery(() => (profile.diagnosticDone ? null : findDiagnostic(profile)), [profile])
+  if (!diag) return null
+  return (
+    <Card className="border-gold/60">
+      <h2 className="font-semibold">Диагностика: с чего начать?</h2>
+      <p className="mt-1 text-sm text-muted">
+        Короткая ступенчатая проверка ({diag.level}). Засчитываются только реально проверенные навыки. Можно пропустить и начать с первой главы.
+      </p>
+      {error && <ErrorBox>{error}</ErrorBox>}
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        <LinkButton to={`/exam/${diag.id}`} variant="primary">
+          Пройти
+        </LinkButton>
+        <Button onClick={() => void skipDiagnostic(profile).catch((e: unknown) => setError(e instanceof Error ? e.message : 'Не удалось сохранить'))}>
+          Пропустить
+        </Button>
+      </div>
+    </Card>
+  )
+}
+
+/** Квесты дня: прогресс пересчитывается из событий при каждом новом ответе или повторении. */
+function QuestsCard() {
+  const profile = useProfile()
+  const signature = useLiveQuery(
+    async () => (await getDb().attempts.where('profileId').equals(profile.id).count()) + 1000 * (await getDb().reviewLogs.where('profileId').equals(profile.id).count()),
+    [profile.id],
+  )
+  const [quests, setQuests] = useState<QuestRecord[] | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  useEffect(() => {
+    if (signature === undefined) return
+    refreshTodayQuests(profile)
+      .then(setQuests)
+      .catch((e: unknown) => setError(e instanceof Error ? e.message : 'Не удалось обновить квесты'))
+  }, [profile, signature])
+  if (error) return <ErrorBox>{error}</ErrorBox>
+  if (!quests || quests.length === 0) return null
+  return (
+    <Card>
+      <h2 className="mb-2 text-lg font-semibold">Квесты дня</h2>
+      <ul className="space-y-3">
+        {quests.map((q) => {
+          const t = questTemplate(q.templateId)
+          if (!t) return null
+          const done = !!q.completedAt
+          return (
+            <li key={q.id}>
+              <div className="flex items-center justify-between gap-2 text-sm">
+                <span className={done ? 'text-muted line-through' : ''}>
+                  {t.title(q.target)}
+                  <span className="sr-only">{done ? ' — выполнено' : ''}</span>
+                </span>
+                {done ? <Badge tone="ok">+30 XP</Badge> : <span className="text-xs text-muted">{q.progress}/{q.target}</span>}
+              </div>
+              <ProgressBar value={q.progress} max={q.target} label={t.title(q.target)} />
+            </li>
+          )
+        })}
+      </ul>
+      <p className="mt-2 text-xs text-muted">Квесты считаются по реальным повторениям и ответам. Невыполненные просто сгорают в полночь — без штрафа.</p>
     </Card>
   )
 }

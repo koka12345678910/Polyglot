@@ -1,0 +1,67 @@
+[
+  {
+    "id": "ja.n5.exam.boss-intro-food",
+    "level": "N5",
+    "kind": "boss",
+    "title": "Испытание главы 1: знакомство и еда",
+    "passPercent": 80,
+    "sections": [
+      {
+        "id": "vocab",
+        "title": "Лексика и кандзи",
+        "exerciseIds": [
+          "ja.n5.ex.vocab-intro-match",
+          "ja.n5.ex.vocab-food-match",
+          "ja.n5.ex.kanji-hito",
+          "ja.n5.ex.kanji-gaku",
+          "ja.n5.ex.reading-gakusei",
+          "ja.n5.ex.reading-nihon",
+          "ja.n5.ex.reading-ocha"
+        ]
+      },
+      {
+        "id": "grammar",
+        "title": "Грамматика и частицы",
+        "exerciseIds": [
+          "ja.n5.ex.desu-choice-1",
+          "ja.n5.ex.wa-particle-1",
+          "ja.n5.ex.desu-understand-1",
+          "ja.n5.ex.desu-reorder-1",
+          "ja.n5.ex.desu-negative-1",
+          "ja.n5.ex.masu-conj-taberu",
+          "ja.n5.ex.o-particle-1",
+          "ja.n5.ex.masu-multi-1",
+          "ja.n5.ex.masu-conj-nomu",
+          "ja.n5.ex.o-particle-2",
+          "ja.n5.ex.o-reorder-1"
+        ]
+      },
+      {
+        "id": "reading",
+        "title": "Чтение",
+        "exerciseIds": ["ja.n5.ex.dialogue-q1", "ja.n5.ex.dialogue-q2"]
+      }
+    ]
+  },
+  {
+    "id": "ja.n5.exam.diagnostic",
+    "level": "N5",
+    "kind": "diagnostic",
+    "title": "Диагностика: с чего начать",
+    "passPercent": 80,
+    "sections": [
+      { "id": "kana", "title": "Кана", "exerciseIds": ["ja.n5.ex.reading-gakusei", "ja.n5.ex.reading-ocha"] },
+      {
+        "id": "vocab",
+        "title": "Лексика и кандзи",
+        "exerciseIds": ["ja.n5.ex.vocab-intro-match", "ja.n5.ex.kanji-hito", "ja.n5.ex.kanji-gaku", "ja.n5.ex.vocab-food-match"]
+      },
+      {
+        "id": "grammar",
+        "title": "Грамматика",
+        "exerciseIds": ["ja.n5.ex.desu-understand-1", "ja.n5.ex.wa-particle-1", "ja.n5.ex.o-particle-2", "ja.n5.ex.masu-conj-nomu"]
+      },
+      { "id": "reading", "title": "Чтение", "exerciseIds": ["ja.n5.ex.dialogue-q2", "ja.n5.ex.dialogue-q1"] }
+    ]
+  }
+]

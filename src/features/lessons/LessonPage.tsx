@@ -9,6 +9,7 @@ import type { Exercise, LessonSection } from '@/content/schema'
 import { getDb, type LessonRecord } from '@/data/db'
 import { addCardsForLesson } from '@/data/services/cardService'
 import { completeLesson, saveLessonStep, startOrResumeLesson } from '@/data/services/learningService'
+import { awardChapterIfComplete, topicsWithLesson } from '@/data/services/campaignService'
 import type { LessonProgressRecord } from '@/data/types'
 import { useProfile } from '@/app/profileContext'
 import { Badge, Button, DraftBadge, ErrorBox, LinkButton, Loading, Notice, Page, ProgressBar } from '@/shared/ui/kit'
@@ -46,7 +47,7 @@ export default function LessonPage() {
   const [progress, setProgress] = useState<LessonProgressRecord | null>(null)
   const [resumed, setResumed] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [finished, setFinished] = useState<{ xp: number; cards: number } | null>(null)
+  const [finished, setFinished] = useState<{ xp: number; cards: number; chapterXp: number } | null>(null)
   const [feedbackTick, setFeedbackTick] = useState(0)
 
   useEffect(() => {
@@ -97,13 +98,16 @@ export default function LessonPage() {
       const { xpAwarded } = await completeLesson(profile, lesson)
       const pack = await getDb().packs.get(lesson.packId)
       const cards = await addCardsForLesson(profile, lesson.wordIds, lesson.kanjiIds, pack?.languageId ?? profile.activeLanguageId)
-      setFinished({ xp: xpAwarded, cards })
+      // Глава засчитывается, если этот урок был последним недостающим (награда идемпотентна)
+      let chapterXp = 0
+      for (const t of await topicsWithLesson(lesson.id)) chapterXp += await awardChapterIfComplete(profile, t.id)
+      setFinished({ xp: xpAwarded, cards, chapterXp })
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Не удалось завершить урок')
     }
   }
 
-  if (finished) return <LessonResult lesson={lesson} sessionId={progress.sessionId} xp={finished.xp} cards={finished.cards} />
+  if (finished) return <LessonResult lesson={lesson} sessionId={progress.sessionId} xp={finished.xp} cards={finished.cards} chapterXp={finished.chapterXp} />
 
   return (
     <Page title={lesson.title} back="/" actions={<DraftBadge status={lesson.status} />}>
@@ -222,7 +226,7 @@ function SectionView({
   )
 }
 
-function LessonResult({ lesson, sessionId, xp, cards }: { lesson: LessonRecord; sessionId: string; xp: number; cards: number }) {
+function LessonResult({ lesson, sessionId, xp, cards, chapterXp }: { lesson: LessonRecord; sessionId: string; xp: number; cards: number; chapterXp: number }) {
   const stats = useLiveQuery(async () => {
     const attempts = await getDb().attempts.where('sessionId').equals(sessionId).toArray()
     const graded = attempts.filter((a) => a.outcome !== 'self_assessed')
@@ -242,6 +246,7 @@ function LessonResult({ lesson, sessionId, xp, cards }: { lesson: LessonRecord; 
         <div className="mt-3 flex flex-wrap justify-center gap-2">
           {xp > 0 ? <Badge tone="gold">+{xp} XP за урок</Badge> : <Badge>XP за урок уже получен ранее</Badge>}
           {cards > 0 && <Badge tone="ok">+{cards} карточек в колоду</Badge>}
+          {chapterXp > 0 && <Badge tone="gold">Глава пройдена: +{chapterXp} XP</Badge>}
         </div>
       </section>
       {stats && stats.weak.length > 0 && (

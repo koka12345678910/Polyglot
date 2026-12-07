@@ -106,3 +106,12 @@ ruby rt {
     scroll-behavior: auto !important;
   }
 }
+
+/* Узлы графа навыков: видимый фокус внутри SVG */
+.skill-node:focus {
+  outline: none;
+}
+.skill-node:focus-visible > rect:first-of-type {
+  stroke: var(--c-gold);
+  stroke-width: 4;
+}

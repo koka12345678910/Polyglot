@@ -8,6 +8,7 @@ import { useParams, useSearchParams } from 'react-router'
 import type { Exercise } from '@/content/schema'
 import { mathRng, shuffle } from '@/domain/clock'
 import { getDb } from '@/data/db'
+import { practiceIdsFor } from '@/data/services/campaignService'
 import { useProfile } from '@/app/profileContext'
 import { uuid } from '@/shared/lib/hash'
 import { Badge, Button, Empty, LinkButton, Loading, Page, ProgressBar } from '@/shared/ui/kit'
@@ -27,6 +28,13 @@ async function loadPractice(mode: string, id: string | undefined, hard: boolean,
       .toArray()
     const exs = await db.exercises.bulkGet([...new Set(open.map((m) => m.exerciseId))])
     return { title: 'Повторение ошибок', items: (exs.filter((e) => !!e && !e.retired) as Exercise[]).slice(0, MAX_ITEMS) }
+  }
+  if (mode === 'topic') {
+    const topic = id ? await db.topics.get(id) : undefined
+    if (!topic) return { title: 'Практика главы', items: [] }
+    const lessons = (await db.lessons.bulkGet(topic.lessonIds)).filter((l): l is NonNullable<typeof l> => !!l && !l.retired)
+    const exs = (await db.exercises.bulkGet(practiceIdsFor(topic, lessons))).filter((e) => !!e && !e.retired) as Exercise[]
+    return { title: `Применение: ${topic.title}`, items: shuffle(exs, mathRng).slice(0, MAX_ITEMS) }
   }
   const skill = id ? await db.skills.get(id) : undefined
   if (!skill) return { title: 'Практика', items: [] }
@@ -72,7 +80,7 @@ export default function PracticePage() {
   if (items.length === 0)
     return (
       <Page title={data.title} back>
-        <Empty title={mode === 'mistakes' ? 'Открытых ошибок нет' : 'Для этого навыка пока нет заданий'}>
+        <Empty title={mode === 'mistakes' ? 'Открытых ошибок нет' : mode === 'topic' ? 'В этой главе пока нет заданий' : 'Для этого навыка пока нет заданий'}>
           {mode === 'mistakes' ? 'Отличная работа!' : 'Задания появятся с учебными пакетами.'}
         </Empty>
       </Page>

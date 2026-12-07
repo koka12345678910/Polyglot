@@ -1,12 +1,15 @@
-/** Навыки: список по категориям (мобильная альтернатива графу). */
-import { Link } from 'react-router'
+/** Навыки: список по категориям (мобильная альтернатива) или граф зависимостей. */
+import { Link, useSearchParams } from 'react-router'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useProfile } from '@/app/profileContext'
 import { Badge, Card, Empty, Loading, Page, ProgressBar } from '@/shared/ui/kit'
 import { loadSkillTree, type CategoryView } from './skillData'
+import { SkillGraph } from './SkillGraph'
 
 export default function SkillsPage() {
   const profile = useProfile()
+  const [params, setParams] = useSearchParams()
+  const graph = params.get('view') === 'graph'
   const tree = useLiveQuery(() => loadSkillTree(profile.id, profile.activeLanguageId), [profile.id, profile.activeLanguageId])
   if (!tree) return <Loading />
   if (!tree.categories.length && !tree.orphans.length)
@@ -20,10 +23,29 @@ export default function SkillsPage() {
       <p className="text-sm text-muted">
         Мастерство (0–10) считается по реальным ответам и отдельно от XP. Каждая функция частицы — отдельный навык.
       </p>
-      {tree.categories.map((c) => (
-        <CategoryBlock key={c.category.id} view={c} />
-      ))}
-      {tree.orphans.length > 0 && <CategoryBlock view={{ category: { title: 'Прочее' } as CategoryView['category'], leaves: tree.orphans, average: 0, mastered: 0 }} />}
+      <div role="group" aria-label="Вид" className="grid grid-cols-2 gap-1 rounded-xl border border-line bg-surface-2 p-1">
+        {(['list', 'graph'] as const).map((v) => (
+          <button
+            key={v}
+            type="button"
+            aria-pressed={graph === (v === 'graph')}
+            onClick={() => setParams(v === 'graph' ? { view: 'graph' } : {}, { replace: true })}
+            className={`min-h-11 rounded-lg text-sm font-medium ${graph === (v === 'graph') ? 'bg-surface text-ink shadow-sm' : 'text-muted'}`}
+          >
+            {v === 'graph' ? 'Граф зависимостей' : 'Список'}
+          </button>
+        ))}
+      </div>
+      {graph ? (
+        <SkillGraph items={[...tree.categories.flatMap((c) => c.leaves), ...tree.orphans]} />
+      ) : (
+        <>
+          {tree.categories.map((c) => (
+            <CategoryBlock key={c.category.id} view={c} />
+          ))}
+          {tree.orphans.length > 0 && <CategoryBlock view={{ category: { title: 'Прочее' } as CategoryView['category'], leaves: tree.orphans, average: 0, mastered: 0 }} />}
+        </>
+      )}
     </Page>
   )
 }

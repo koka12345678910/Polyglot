@@ -4,6 +4,7 @@ import type { MasteryState } from '@/domain/mastery/mastery'
 import type { StoredFsrsState, SrsRating } from '@/domain/srs/fsrs'
 import type { UserAnswer, Outcome } from '@/domain/learning/grading'
 import type { XpReason } from '@/domain/rpg/xp'
+import type { ExamKind, ItemOutcome, SectionScore } from '@/domain/exams/exam'
 
 export type ThemePref = 'system' | 'dark' | 'light'
 export type FuriganaPref = 'always' | 'never'
@@ -196,6 +197,51 @@ export interface DailyPlanRecord {
   createdAt: string
   /** Количество повторений/новых на момент создания (для прогресса). */
   baseline: { reviewsDone: number; newDone: number }
+}
+
+export interface ExamItemRecord {
+  sectionId: string
+  exerciseId: string
+  skillIds: string[]
+  /** Детерминированный ID попытки: `${resultId}:${index}` — повторная отправка не создаёт вторую. */
+  attemptId: string
+  outcome: ItemOutcome | null
+}
+
+/** ExamResult из ТЗ §4; хранит и незавершённую попытку сдачи (для продолжения). */
+export interface ExamResultRecord {
+  id: string
+  profileId: string
+  examId: string
+  kind: ExamKind
+  level: string
+  title: string
+  startedAt: string
+  /** Дедлайн по таймеру (UTC) или null без ограничения времени. */
+  deadlineAt: string | null
+  finishedAt: string | null
+  cursor: number
+  items: ExamItemRecord[]
+  passPercent: number
+  sectionScores: Record<string, SectionScore>
+  percent: number | null
+  passed: boolean | null
+  /** Только для диагностики: навыки, засчитанные реальной проверкой. */
+  diagnosticPassedSkillIds: string[]
+  /** Время истекло — завершено автоматически. */
+  timedOut: boolean
+}
+
+/** QuestInstance из ТЗ §4. id = `${profileId}|${templateId}|${periodKey}`. */
+export interface QuestRecord {
+  id: string
+  profileId: string
+  templateId: string
+  periodKey: string
+  target: number
+  progress: number
+  completedAt: string | null
+  rewardedAt: string | null
 }
 
 export interface UserNote {

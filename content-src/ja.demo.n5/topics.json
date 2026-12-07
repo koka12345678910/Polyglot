@@ -5,9 +5,32 @@
     "order": 1,
     "title": "Глава 1. Знакомство и еда",
     "description": "Представиться, сказать, кто вы, и что вы едите и пьёте.",
-    "lessonIds": ["ja.n5.lesson.intro", "ja.n5.lesson.food"],
-    "wordIds": ["ja.n5.word.watashi", "ja.n5.word.gakusei", "ja.n5.word.sensei", "ja.n5.word.nihon", "ja.n5.word.nihonjin", "ja.n5.word.hito", "ja.n5.word.taberu", "ja.n5.word.nomu", "ja.n5.word.mizu", "ja.n5.word.pan", "ja.n5.word.gohan", "ja.n5.word.ocha"],
-    "kanjiIds": ["ja.kanji.nichi", "ja.kanji.hon", "ja.kanji.hito", "ja.kanji.gaku", "ja.kanji.sei"],
-    "exerciseIds": []
+    "lessonIds": [
+      "ja.n5.lesson.intro",
+      "ja.n5.lesson.food"
+    ],
+    "wordIds": [
+      "ja.n5.word.watashi",
+      "ja.n5.word.gakusei",
+      "ja.n5.word.sensei",
+      "ja.n5.word.nihon",
+      "ja.n5.word.nihonjin",
+      "ja.n5.word.hito",
+      "ja.n5.word.taberu",
+      "ja.n5.word.nomu",
+      "ja.n5.word.mizu",
+      "ja.n5.word.pan",
+      "ja.n5.word.gohan",
+      "ja.n5.word.ocha"
+    ],
+    "kanjiIds": [
+      "ja.kanji.nichi",
+      "ja.kanji.hon",
+      "ja.kanji.hito",
+      "ja.kanji.gaku",
+      "ja.kanji.sei"
+    ],
+    "exerciseIds": [],
+    "bossExamId": "ja.n5.exam.boss-intro-food"
   }
 ]

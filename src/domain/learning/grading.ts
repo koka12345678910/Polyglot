@@ -159,3 +159,8 @@ export function describeAnswer(ex: Exercise, a: UserAnswer): string {
       return `самооценка: ${a.rating}`
   }
 }
+
+/** Эталонные ответы задания (для разбора после экзамена). */
+export function expectedAnswers(ex: Exercise): string[] {
+  return grade(ex, { kind: 'text', value: '' }).expected
+}

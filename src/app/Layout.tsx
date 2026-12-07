@@ -38,7 +38,7 @@ function OfflineBadge() {
 export function Layout() {
   const { pathname } = useLocation()
   // В уроке и повторении нижняя навигация скрыта, чтобы не отвлекать.
-  const focusMode = /^\/(lesson|practice|cards\/review)/.test(pathname)
+  const focusMode = /^\/(lesson|practice|cards\/review|exam\/)/.test(pathname)
   return (
     <div className="safe-top min-h-dvh">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-surface focus:p-2">

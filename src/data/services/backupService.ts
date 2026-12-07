@@ -38,10 +38,11 @@ const metaSchema = z.object({
   notIncluded: z.array(z.string()),
 })
 
+// Таблицы, которых нет в копиях старых версий схемы (v1), восстанавливаются пустыми.
 const dataSchema = z.object(
-  Object.fromEntries(USER_TABLES.map((t) => [t, z.array(z.record(z.string(), z.unknown()))])) as Record<
+  Object.fromEntries(USER_TABLES.map((t) => [t, z.array(z.record(z.string(), z.unknown())).default([])])) as Record<
     UserTableName,
-    z.ZodArray<z.ZodRecord<z.ZodString, z.ZodUnknown>>
+    z.ZodDefault<z.ZodArray<z.ZodRecord<z.ZodString, z.ZodUnknown>>>
   >,
 )
 

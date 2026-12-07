@@ -10,6 +10,7 @@ import type {
   ContentMeta,
   DailyPlanRecord,
   Deck,
+  ExamResultRecord,
   InstalledPack,
   LanguageRecord,
   LessonProgressRecord,
@@ -17,6 +18,7 @@ import type {
   MetaRecord,
   MistakeRecord,
   Profile,
+  QuestRecord,
   ReviewLogRecord,
   SkillProgress,
   UserNote,
@@ -24,7 +26,7 @@ import type {
 } from './types'
 
 export const DB_NAME = 'polyglot-journey'
-export const DB_SCHEMA_VERSION = 1
+export const DB_SCHEMA_VERSION = 2
 
 export type WordRecord = Word & ContentMeta & { searchKeys: string[] }
 export type KanjiRecord = Kanji & ContentMeta & { searchKeys: string[] }
@@ -64,40 +66,51 @@ export class PolyglotDB extends Dexie {
   lessonProgress!: Table<LessonProgressRecord, string>
   dailyPlans!: Table<DailyPlanRecord, string>
   notes!: Table<UserNote, string>
+  examResults!: Table<ExamResultRecord, string>
+  quests!: Table<QuestRecord, string>
   meta!: Table<MetaRecord, string>
 
   constructor(name = DB_NAME) {
     super(name)
-    this.version(DB_SCHEMA_VERSION).stores({
-      languages: 'id',
-      packs: 'id, languageId',
-      skills: 'id, packId, level, kind, parentId, languageId',
-      grammar: 'id, packId, skillId, level',
-      particles: 'id, packId, skillId, particle',
-      words: 'id, packId, level, spelling, reading, *searchKeys',
-      kanji: 'id, packId, level, character, *searchKeys',
-      lessons: 'id, packId, level, *skillIds',
-      exercises: 'id, packId, type, *skillIds',
-      topics: 'id, packId, level, order',
-      exams: 'id, packId, level, kind',
-      sources: 'id, packId',
-      media: 'id, packId, path',
-
-      profiles: 'id',
-      skillProgress: 'key, profileId, skillId, [profileId+skillId]',
-      decks: 'id, profileId, languageId',
-      cards: 'id, deckId, profileId, dueAt, suspended, sourceId, &dedupKey, [deckId+dueAt], [profileId+dueAt]',
-      reviewLogs: 'id, profileId, cardId, reviewedAt, localDate, sessionId',
-      attempts: 'id, profileId, exerciseId, sessionId, createdAt, localDate, *skillIds, [profileId+createdAt]',
-      mistakes: 'id, profileId, exerciseId, status, createdAt',
-      xpEvents: 'id, profileId, &uniqueEventKey, createdAt, localDate',
-      lessonProgress: 'key, profileId, lessonId',
-      dailyPlans: 'key, profileId, localDate, [profileId+localDate]',
-      notes: 'id, profileId, targetId',
-      meta: 'key',
+    this.version(1).stores(SCHEMA_V1)
+    // v2: экзамены и квесты. Новые таблицы, существующие данные не меняются.
+    this.version(2).stores({
+      ...SCHEMA_V1,
+      examResults: 'id, profileId, examId, kind, finishedAt, [profileId+examId]',
+      quests: 'id, profileId, periodKey, [profileId+periodKey]',
     })
   }
 }
+
+/** Схема v1 — оставлена неизменной для миграции существующих баз. */
+export const SCHEMA_V1 = {
+  languages: 'id',
+  packs: 'id, languageId',
+  skills: 'id, packId, level, kind, parentId, languageId',
+  grammar: 'id, packId, skillId, level',
+  particles: 'id, packId, skillId, particle',
+  words: 'id, packId, level, spelling, reading, *searchKeys',
+  kanji: 'id, packId, level, character, *searchKeys',
+  lessons: 'id, packId, level, *skillIds',
+  exercises: 'id, packId, type, *skillIds',
+  topics: 'id, packId, level, order',
+  exams: 'id, packId, level, kind',
+  sources: 'id, packId',
+  media: 'id, packId, path',
+
+  profiles: 'id',
+  skillProgress: 'key, profileId, skillId, [profileId+skillId]',
+  decks: 'id, profileId, languageId',
+  cards: 'id, deckId, profileId, dueAt, suspended, sourceId, &dedupKey, [deckId+dueAt], [profileId+dueAt]',
+  reviewLogs: 'id, profileId, cardId, reviewedAt, localDate, sessionId',
+  attempts: 'id, profileId, exerciseId, sessionId, createdAt, localDate, *skillIds, [profileId+createdAt]',
+  mistakes: 'id, profileId, exerciseId, status, createdAt',
+  xpEvents: 'id, profileId, &uniqueEventKey, createdAt, localDate',
+  lessonProgress: 'key, profileId, lessonId',
+  dailyPlans: 'key, profileId, localDate, [profileId+localDate]',
+  notes: 'id, profileId, targetId',
+  meta: 'key',
+} as const
 
 export const CONTENT_TABLES = [
   'languages',
@@ -127,6 +140,8 @@ export const USER_TABLES = [
   'lessonProgress',
   'dailyPlans',
   'notes',
+  'examResults',
+  'quests',
 ] as const
 
 export type UserTableName = (typeof USER_TABLES)[number]

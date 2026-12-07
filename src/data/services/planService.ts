@@ -7,6 +7,7 @@ import { defaultCtx, localDateFor, type Ctx } from '../ctx'
 import type { TopicRecord } from '../db'
 import type { DailyPlanRecord, Profile } from '../types'
 import { todayCounts } from './cardService'
+import { bossPassed } from './examService'
 import { progressKey } from './learningService'
 
 export async function activeTopics(profile: Profile, ctx: Ctx = defaultCtx()): Promise<TopicRecord[]> {
@@ -36,7 +37,12 @@ export async function currentTopic(profile: Profile, ctx: Ctx = defaultCtx()): P
     if (t) return t
   }
   const done = await completedLessonIds(profile.id, ctx)
-  return topics.find((t) => t.lessonIds.some((id) => !done.has(id))) ?? topics[topics.length - 1] ?? null
+  // Первая незавершённая глава: не все уроки пройдены или испытание главы не сдано.
+  for (const t of topics) {
+    if (t.lessonIds.some((id) => !done.has(id))) return t
+    if (t.bossExamId && !(await bossPassed(profile.id, t.bossExamId, ctx))) return t
+  }
+  return topics[topics.length - 1] ?? null
 }
 
 export async function nextLessonIds(profile: Profile, topic: TopicRecord | null, ctx: Ctx = defaultCtx()): Promise<string[]> {

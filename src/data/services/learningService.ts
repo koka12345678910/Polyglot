@@ -7,7 +7,7 @@ import { shouldCloseMistake } from '@/domain/learning/adaptation'
 import { describeAnswer, grade, type GradeResult, type UserAnswer } from '@/domain/learning/grading'
 import { applyEvidence, emptyMastery, type DimensionSet } from '@/domain/mastery/mastery'
 import { uuid } from '@/shared/lib/hash'
-import { defaultCtx, describeStorageError, localDateFor, type Ctx } from '../ctx'
+import { defaultCtx, describeStorageError, localDateFor, StorageError, type Ctx } from '../ctx'
 import type { AttemptRecord, LessonProgressRecord, MistakeRecord, Profile, SkillProgress } from '../types'
 import { awardXp } from './xpService'
 
@@ -152,7 +152,7 @@ export async function submitAttempt(input: SubmitInput, ctx: Ctx = defaultCtx())
       },
     )
   } catch (e) {
-    throw new Error(describeStorageError(e), { cause: e })
+    throw new StorageError(describeStorageError(e), e)
   }
 }
 

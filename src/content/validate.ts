@@ -5,6 +5,7 @@
  */
 import type { z } from 'zod'
 import { findCycles } from '@/domain/mastery/dag'
+import { READINESS_SECTIONS } from '@/domain/exams/exam'
 import {
   PACK_FILES,
   PACK_FILE_KEYS,
@@ -181,18 +182,28 @@ export function validatePack(data: PackData, opts: ValidateOptions = {}): Valida
   }
   const exerciseById = new Map(data.exercises.map((e) => [e.id, e]))
   for (const x of data.exams) {
+    const drafts: string[] = []
+    const all = x.sections.flatMap((s) => s.exerciseIds)
+    const sectionIds = new Set<string>()
     for (const s of x.sections) {
+      if (sectionIds.has(s.id)) err('duplicate-id', `Экзамен ${x.id}: раздел ${s.id} повторяется`, `exams:${x.id}`)
+      sectionIds.add(s.id)
+      if ((x.kind === 'mock' || x.kind === 'diagnostic') && !(READINESS_SECTIONS as readonly string[]).includes(s.id) && s.id !== 'kana')
+        warn('exam-section', `Экзамен ${x.id}: раздел «${s.id}» не учитывается в готовности (ожидаются ${READINESS_SECTIONS.join(', ')}, kana)`)
       for (const id of s.exerciseIds) {
         ref(exerciseIds, id, 'задание', `exams:${x.id}.${s.id}`)
         const ex = exerciseById.get(id)
-        if (ex?.status === 'draft') {
-          if (x.kind === 'mock') err('draft-in-exam', `Итоговый экзамен ${x.id} содержит draft-задание ${id}`, `exams:${x.id}`)
-          else warn('draft-in-exam', `Экзамен ${x.id} содержит draft-задание ${id}`, `exams:${x.id}`)
-        }
+        if (ex?.status === 'draft') drafts.push(id)
+        // Самооценка речи не является объективной проверкой — в экзаменах запрещена.
+        if (ex?.type === 'speaking_self') err('exam-self-assessed', `Экзамен ${x.id}: задание ${id} с самооценкой нельзя включать в экзамен`, `exams:${x.id}`)
       }
     }
-    const unique = new Set(x.sections.flatMap((s) => s.exerciseIds))
-    if (x.kind === 'boss' && unique.size < 20) warn('coverage', `Boss ${x.id}: ${unique.size} уникальных заданий (по ТЗ — 20)`)
+    if (new Set(all).size !== all.length) err('duplicate-id', `Экзамен ${x.id}: задания повторяются — нужны уникальные`, `exams:${x.id}`)
+    if (drafts.length) {
+      if (x.kind === 'mock') err('draft-in-exam', `Итоговый экзамен ${x.id} содержит draft-задания: ${drafts.join(', ')}`, `exams:${x.id}`)
+      else warn('draft-in-exam', `Экзамен ${x.id}: ${drafts.length} из ${all.length} заданий в статусе draft`, `exams:${x.id}`)
+    }
+    if (x.kind === 'boss' && new Set(all).size < 20) warn('coverage', `Испытание ${x.id}: ${new Set(all).size} уникальных заданий (по ТЗ — 20)`)
   }
 
   // --- DAG ---
