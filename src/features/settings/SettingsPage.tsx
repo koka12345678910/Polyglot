@@ -90,6 +90,7 @@ export default function SettingsPage() {
         <h2 className="mb-3 font-semibold">Данные</h2>
         <div className="grid gap-2">
           <LinkButton to="/settings/content">Учебные пакеты ({packs?.length ?? '…'})</LinkButton>
+          <LinkButton to="/editor">Редактор контента</LinkButton>
           <LinkButton to="/settings/backup">Резервная копия</LinkButton>
           <LinkButton to="/settings/install">Установка на iPhone и напоминания</LinkButton>
         </div>

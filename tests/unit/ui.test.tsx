@@ -8,6 +8,7 @@ import { ExerciseView } from '@/features/lessons/ExerciseView'
 import { Markdown } from '@/shared/ui/Markdown'
 import { parseRuby, Ruby } from '@/shared/ui/Ruby'
 import { useSession } from '@/app/sessionStore'
+import { useWordPeek } from '@/shared/ui/wordPeekStore'
 import { applyPendingUpdate } from '@/platform/pwa'
 
 const choice = exerciseSchema.parse({
@@ -37,6 +38,43 @@ describe('Фуригана и Markdown', () => {
     expect(container.querySelector('b')).toBeNull()
     expect(container.textContent).toContain('<b>не тег</b>')
     expect(container.querySelector('li')?.textContent).toBe('пункт')
+  })
+})
+
+describe('Словарные ссылки в тексте', () => {
+  const reading = exerciseSchema.parse({
+    id: 'ja.test.reading',
+    type: 'reading_comprehension',
+    skillIds: ['ja.s'],
+    level: 'N5',
+    prompt: 'Прочитайте',
+    explanation: '—',
+    dimensions: ['understanding'],
+    payload: { passage: '[[{学生|がくせい}|ja.n5.word.gakusei]]です。', question: 'Кто?', options: [{ id: 'a', text: 'студент' }, { id: 'b', text: 'учитель' }] },
+    answerSpec: { correctId: 'a' },
+  }) as Exercise
+  const noop = async () => ({ grade: grade(reading, { kind: 'choice', id: 'a' }), xpAwarded: 0 })
+
+  it('ссылка — кнопка, открывающая словарную статью', async () => {
+    useWordPeek.getState().close()
+    render(
+      <MemoryRouter>
+        <ExerciseView exercise={reading} onSubmit={noop} onNext={() => undefined} />
+      </MemoryRouter>,
+    )
+    await userEvent.click(screen.getByRole('button', { name: '学生 — открыть в словаре' }))
+    expect(useWordPeek.getState().id).toBe('ja.n5.word.gakusei')
+    useWordPeek.getState().close()
+  })
+
+  it('в экзамене ссылки отключены (не подсказка)', () => {
+    const { container } = render(
+      <MemoryRouter>
+        <ExerciseView exercise={reading} examMode onSubmit={noop} onNext={() => undefined} />
+      </MemoryRouter>,
+    )
+    expect(screen.queryByRole('button', { name: /открыть в словаре/ })).toBeNull()
+    expect(container.querySelector('ruby rt')?.textContent).toBe('がくせい')
   })
 })
 

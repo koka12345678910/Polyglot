@@ -3,7 +3,7 @@
  * После ответа показывается результат, правильные варианты и объяснение.
  * Ошибка не блокирует продолжение.
  */
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import type { ChoiceOption, Exercise } from '@/content/schema'
 import { mathRng, shuffle } from '@/domain/clock'
@@ -11,7 +11,7 @@ import type { GradeResult, UserAnswer } from '@/domain/learning/grading'
 import { getDb } from '@/data/db'
 import { Badge, Button, DraftBadge, inputClass } from '@/shared/ui/kit'
 import { Markdown } from '@/shared/ui/Markdown'
-import { MixedText, Ruby, stripRuby } from '@/shared/ui/Ruby'
+import { MarkupLinksContext, MixedText, Ruby, stripRuby } from '@/shared/ui/Ruby'
 
 export interface ExerciseFeedback {
   grade: GradeResult
@@ -83,6 +83,7 @@ export function ExerciseView({ exercise, examMode, onSubmit, onNext, nextLabel =
   const isSpeaking = exercise.type === 'speaking_self'
 
   return (
+    <MarkupLinksContext.Provider value={!examMode}>
     <article className="space-y-4" aria-live="polite">
       <div className="flex flex-wrap items-center gap-2">
         <Badge tone="gold">{TYPE_LABEL[exercise.type]}</Badge>
@@ -131,6 +132,7 @@ export function ExerciseView({ exercise, examMode, onSubmit, onNext, nextLabel =
         </Button>
       )}
     </article>
+    </MarkupLinksContext.Provider>
   )
 }
 
@@ -531,7 +533,14 @@ function SpeakingSelf({ situation, models, mediaId, locked, submit }: InputProps
               <Ruby text={m} />
             </p>
           ))}
-          {mediaId && <AudioPlayer mediaId={mediaId} />}
+          {mediaId && (
+            <>
+              <AudioPlayer mediaId={mediaId} />
+              <p className="text-sm text-muted">
+                Shadowing: включите запись диктора и проговаривайте вслух одновременно с ним, отставая на полслога. Повторите 2–3 раза, затем на 0,75×.
+              </p>
+            </>
+          )}
         </div>
       )}
       {revealed && !locked && (
@@ -547,9 +556,21 @@ function SpeakingSelf({ situation, models, mediaId, locked, submit }: InputProps
   )
 }
 
+export interface ResolvedMedia {
+  blob: Blob | null
+  synthetic: boolean
+}
+
+/** Откуда брать медиа: по умолчанию — установленные пакеты; редактор подставляет черновик. */
+export const MediaResolverContext = createContext<(id: string) => Promise<ResolvedMedia | null>>(async (id) => {
+  const m = await getDb().media.get(id)
+  return m ? { blob: m.blob, synthetic: m.synthetic } : null
+})
+
 /** Локальное аудио из IndexedDB. Звук только по действию пользователя. */
 export function AudioPlayer({ mediaId }: { mediaId: string }) {
-  const media = useLiveQuery(() => getDb().media.get(mediaId), [mediaId])
+  const resolve = useContext(MediaResolverContext)
+  const media = useLiveQuery(() => resolve(mediaId), [mediaId, resolve])
   const [rate, setRate] = useState(1)
   const audioRef = useRef<HTMLAudioElement>(null)
   const url = useMemo(() => (media?.blob ? URL.createObjectURL(media.blob) : null), [media])

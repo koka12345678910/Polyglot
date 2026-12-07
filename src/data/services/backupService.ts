@@ -2,6 +2,7 @@
  * Резервная копия: ZIP с backup.json (все пользовательские таблицы) и контрольной суммой.
  * Восстановление — replace в одной транзакции (по умолчанию не merge).
  * Учебные пакеты не входят в копию: перечисляются явным списком для переустановки.
+ * Черновики редактора входят целиком, включая их медиафайлы (editor-media/…).
  */
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate'
 import { z } from 'zod'
@@ -55,6 +56,15 @@ export async function exportBackup(appVersion: string, ctx: Ctx = defaultCtx()):
   })
   const packs = (await db.packs.toArray()).map((p) => ({ id: p.id, version: p.version, title: p.title }))
   const dataBytes = strToU8(JSON.stringify(data))
+  // Медиа черновиков: отдельные файлы + индекс с контрольными суммами
+  const editorFiles: Record<string, Uint8Array> = {}
+  const editorIndex: EditorMediaIndexEntry[] = []
+  const editorMedia = await db.editorMedia.toArray()
+  for (const [i, m] of editorMedia.entries()) {
+    const file = `editor-media/${i}`
+    editorFiles[file] = m.bytes
+    editorIndex.push({ key: m.key, draftId: m.draftId, path: m.path, type: m.mime, file, sha256: await sha256Hex(m.bytes) })
+  }
   const meta: BackupMeta = {
     format: BACKUP_FORMAT,
     backupVersion: BACKUP_VERSION,
@@ -66,7 +76,15 @@ export async function exportBackup(appVersion: string, ctx: Ctx = defaultCtx()):
     packs,
     notIncluded: packs.map((p) => `Учебный пакет ${p.title} (${p.id} v${p.version}) — установите заново из каталога или файла`),
   }
-  const bytes = zipSync({ 'meta.json': strToU8(JSON.stringify(meta, null, 2)), 'data.json': dataBytes }, { level: 6 })
+  const bytes = zipSync(
+    {
+      'meta.json': strToU8(JSON.stringify(meta, null, 2)),
+      'data.json': dataBytes,
+      'editor-media.json': strToU8(JSON.stringify(editorIndex)),
+      ...editorFiles,
+    },
+    { level: 6 },
+  )
   const stamp = now.toISOString().slice(0, 16).replace(/[:T]/g, '-')
   return { bytes, meta, filename: `polyglot-backup-${stamp}.zip` }
 }
@@ -75,11 +93,34 @@ export async function markBackupDone(profileId: string, ctx: Ctx = defaultCtx())
   await ctx.db.profiles.update(profileId, { lastBackupAt: ctx.clock.now().toISOString() })
 }
 
+const EDITOR_MEDIA_FILE_RE = /^editor-media\/\d+$/
+
+interface EditorMediaIndexEntry {
+  key: string
+  draftId: string
+  path: string
+  type: string
+  file: string
+  sha256: string
+}
+
+const editorIndexSchema = z.array(
+  z.object({
+    key: z.string().max(400),
+    draftId: z.string().max(100),
+    path: z.string().regex(/^media\/[A-Za-z0-9._-]+$/),
+    type: z.string().max(60),
+    file: z.string().regex(EDITOR_MEDIA_FILE_RE),
+    sha256: z.string().regex(/^[a-f0-9]{64}$/),
+  }),
+)
+
 export interface BackupPreview {
   ok: boolean
   error?: string
   meta?: BackupMeta
   data?: Record<UserTableName, Record<string, unknown>[]>
+  editorMedia?: { key: string; draftId: string; path: string; mime: string; bytes: Uint8Array }[]
   missingPacks: { id: string; version: string; title: string }[]
 }
 
@@ -88,7 +129,9 @@ export async function previewBackup(bytes: Uint8Array, ctx: Ctx = defaultCtx()):
   if (bytes.byteLength > MAX_BACKUP_BYTES) return fail('Файл слишком большой')
   let files: Record<string, Uint8Array>
   try {
-    files = unzipSync(bytes, { filter: (f) => f.name === 'meta.json' || f.name === 'data.json' })
+    files = unzipSync(bytes, {
+      filter: (f) => f.name === 'meta.json' || f.name === 'data.json' || f.name === 'editor-media.json' || EDITOR_MEDIA_FILE_RE.test(f.name),
+    })
   } catch {
     return fail('Файл не является архивом резервной копии')
   }
@@ -109,11 +152,29 @@ export async function previewBackup(bytes: Uint8Array, ctx: Ctx = defaultCtx()):
   if ((await sha256Hex(dataBytes)) !== meta.data.dataSha256) return fail('Контрольная сумма не совпадает — файл повреждён')
   const data = dataSchema.safeParse(dataRaw)
   if (!data.success) return fail('Структура данных не соответствует схеме')
+  // Медиа черновиков (в копиях старых версий их нет)
+  const editorMedia: NonNullable<BackupPreview['editorMedia']> = []
+  if (files['editor-media.json']) {
+    let idxRaw: unknown
+    try {
+      idxRaw = JSON.parse(strFromU8(files['editor-media.json']))
+    } catch {
+      return fail('Повреждённый индекс медиа черновиков')
+    }
+    const idx = editorIndexSchema.safeParse(idxRaw)
+    if (!idx.success) return fail('Индекс медиа черновиков не соответствует схеме')
+    for (const e of idx.data) {
+      const fileBytes = files[e.file]
+      if (!fileBytes || (await sha256Hex(fileBytes)) !== e.sha256) return fail(`Медиафайл черновика ${e.path} повреждён или отсутствует`)
+      editorMedia.push({ key: e.key, draftId: e.draftId, path: e.path, mime: e.type, bytes: fileBytes })
+    }
+  }
   const installed = new Set((await ctx.db.packs.toArray()).map((p) => p.id))
   return {
     ok: true,
     meta: meta.data as BackupMeta,
     data: data.data as Record<UserTableName, Record<string, unknown>[]>,
+    editorMedia,
     missingPacks: meta.data.packs.filter((p) => !installed.has(p.id)),
   }
 }
@@ -124,11 +185,13 @@ export async function restoreBackup(preview: BackupPreview, ctx: Ctx = defaultCt
   const { db } = ctx
   const data = preview.data
   try {
-    await db.transaction('rw', [...USER_TABLES.map((t) => db.table(t)), db.meta], async () => {
+    await db.transaction('rw', [...USER_TABLES.map((t) => db.table(t)), db.editorMedia, db.meta], async () => {
       for (const t of USER_TABLES) {
         await db.table(t).clear()
         await db.table(t).bulkAdd(data[t])
       }
+      await db.editorMedia.clear()
+      await db.editorMedia.bulkAdd(preview.editorMedia ?? [])
       const first = data.profiles[0] as { id?: string } | undefined
       if (first?.id) await db.meta.put({ key: 'activeProfileId', value: first.id })
     })

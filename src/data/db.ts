@@ -10,6 +10,8 @@ import type {
   ContentMeta,
   DailyPlanRecord,
   Deck,
+  EditorDraft,
+  EditorMediaRecord,
   ExamResultRecord,
   InstalledPack,
   LanguageRecord,
@@ -26,7 +28,7 @@ import type {
 } from './types'
 
 export const DB_NAME = 'polyglot-journey'
-export const DB_SCHEMA_VERSION = 2
+export const DB_SCHEMA_VERSION = 3
 
 export type WordRecord = Word & ContentMeta & { searchKeys: string[] }
 export type KanjiRecord = Kanji & ContentMeta & { searchKeys: string[] }
@@ -68,16 +70,20 @@ export class PolyglotDB extends Dexie {
   notes!: Table<UserNote, string>
   examResults!: Table<ExamResultRecord, string>
   quests!: Table<QuestRecord, string>
+  editorDrafts!: Table<EditorDraft, string>
+  editorMedia!: Table<EditorMediaRecord, string>
   meta!: Table<MetaRecord, string>
 
   constructor(name = DB_NAME) {
     super(name)
     this.version(1).stores(SCHEMA_V1)
     // v2: экзамены и квесты. Новые таблицы, существующие данные не меняются.
-    this.version(2).stores({
-      ...SCHEMA_V1,
-      examResults: 'id, profileId, examId, kind, finishedAt, [profileId+examId]',
-      quests: 'id, profileId, periodKey, [profileId+periodKey]',
+    this.version(2).stores(SCHEMA_V2)
+    // v3: черновики редактора контента (только новые таблицы)
+    this.version(3).stores({
+      ...SCHEMA_V2,
+      editorDrafts: 'id, updatedAt',
+      editorMedia: 'key, draftId',
     })
   }
 }
@@ -112,6 +118,12 @@ export const SCHEMA_V1 = {
   meta: 'key',
 } as const
 
+export const SCHEMA_V2 = {
+  ...SCHEMA_V1,
+  examResults: 'id, profileId, examId, kind, finishedAt, [profileId+examId]',
+  quests: 'id, profileId, periodKey, [profileId+periodKey]',
+} as const
+
 export const CONTENT_TABLES = [
   'languages',
   'packs',
@@ -142,6 +154,7 @@ export const USER_TABLES = [
   'notes',
   'examResults',
   'quests',
+  'editorDrafts',
 ] as const
 
 export type UserTableName = (typeof USER_TABLES)[number]

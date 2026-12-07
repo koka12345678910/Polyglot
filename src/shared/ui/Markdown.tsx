@@ -12,7 +12,7 @@ function inline(text: string, keyBase: string): ReactNode[] {
     if (!part) return
     const bold = part.startsWith('**') && part.endsWith('**') && part.length > 4
     const body = bold ? part.slice(2, -2) : part
-    const content = /[぀-ヿ一-龯]|\{/.test(body) ? <Ruby text={body} /> : body
+    const content = /[぀-ヿ一-龯]|\{|\[\[/.test(body) ? <Ruby text={body} /> : body
     out.push(bold ? <strong key={`${keyBase}-${i}`}>{content}</strong> : <Fragment key={`${keyBase}-${i}`}>{content}</Fragment>)
   })
   return out

@@ -27,6 +27,10 @@ const ExamRunPage = lazy(() => import('@/features/exams/ExamRunPage'))
 const ExamResultPage = lazy(() => import('@/features/exams/ExamResultPage'))
 const CampaignPage = lazy(() => import('@/features/campaign/CampaignPage'))
 const ChapterPage = lazy(() => import('@/features/campaign/ChapterPage'))
+const EditorHomePage = lazy(() => import('@/features/editor/EditorHomePage'))
+const DraftPage = lazy(() => import('@/features/editor/DraftPage'))
+const CollectionPage = lazy(() => import('@/features/editor/CollectionPage'))
+const ItemPage = lazy(() => import('@/features/editor/ItemPage'))
 
 function S({ children }: { children: ReactNode }) {
   return <Suspense fallback={<Loading />}>{children}</Suspense>
@@ -67,6 +71,10 @@ export function App() {
             <Route path="exam/:id" element={<S><ExamRunPage /></S>} />
             <Route path="campaign" element={<S><CampaignPage /></S>} />
             <Route path="campaign/:id" element={<S><ChapterPage /></S>} />
+            <Route path="editor" element={<S><EditorHomePage /></S>} />
+            <Route path="editor/:draftId" element={<S><DraftPage /></S>} />
+            <Route path="editor/:draftId/c/:collection" element={<S><CollectionPage /></S>} />
+            <Route path="editor/:draftId/c/:collection/:itemId" element={<S><ItemPage /></S>} />
             <Route path="settings" element={<S><SettingsPage /></S>} />
             <Route path="settings/content" element={<S><ContentPage /></S>} />
             <Route path="settings/backup" element={<S><BackupPage /></S>} />

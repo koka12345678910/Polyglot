@@ -293,7 +293,7 @@
     "dimensions": ["understanding"],
     "prompt": "Прочитайте диалог и ответьте.",
     "payload": {
-      "passage": "A：アンナさんは{学生|がくせい}ですか。\nB：はい、{学生|がくせい}です。\nA：ごはんを{食|た}べますか。\nB：いいえ、ごはんは{食|た}べません。パンを{食|た}べます。",
+      "passage": "A：アンナさんは[[{学生|がくせい}|ja.n5.word.gakusei]]ですか。\nB：はい、[[{学生|がくせい}|ja.n5.word.gakusei]]です。\nA：[[ごはん|ja.n5.word.gohan]]を[[{食|た}べます|ja.n5.word.taberu]]か。\nB：いいえ、[[ごはん|ja.n5.word.gohan]]は[[{食|た}べません|ja.n5.word.taberu]]。[[パン|ja.n5.word.pan]]を[[{食|た}べます|ja.n5.word.taberu]]。",
       "question": "Что будет есть Анна?",
       "options": [{ "id": "a", "text": "хлеб" }, { "id": "b", "text": "рис" }, { "id": "c", "text": "ничего" }]
     },
@@ -307,7 +307,7 @@
     "dimensions": ["understanding"],
     "prompt": "Прочитайте диалог и ответьте.",
     "payload": {
-      "passage": "A：アンナさんは{学生|がくせい}ですか。\nB：はい、{学生|がくせい}です。\nA：ごはんを{食|た}べますか。\nB：いいえ、ごはんは{食|た}べません。パンを{食|た}べます。",
+      "passage": "A：アンナさんは[[{学生|がくせい}|ja.n5.word.gakusei]]ですか。\nB：はい、[[{学生|がくせい}|ja.n5.word.gakusei]]です。\nA：[[ごはん|ja.n5.word.gohan]]を[[{食|た}べます|ja.n5.word.taberu]]か。\nB：いいえ、[[ごはん|ja.n5.word.gohan]]は[[{食|た}べません|ja.n5.word.taberu]]。[[パン|ja.n5.word.pan]]を[[{食|た}べます|ja.n5.word.taberu]]。",
       "question": "Анна — студентка?",
       "options": [{ "id": "a", "text": "Да" }, { "id": "b", "text": "Нет" }, { "id": "c", "text": "Из текста неизвестно" }]
     },

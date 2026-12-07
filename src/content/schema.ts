@@ -3,6 +3,18 @@
  * Схема не зависит от языка: японские поля (reading, onyomi…) — расширение метаданных.
  */
 import { z } from 'zod'
+import { ru } from 'zod/locales'
+
+// Сообщения проверки — по-русски (редактор, импорт, CLI)
+z.config(ru())
+// Понятнее локали для списков: «Добавьте хотя бы 2» вместо «array будет иметь >=2 элемент»
+z.config({
+  customError: (iss) => {
+    if (iss.code === 'too_small' && iss.origin === 'array') return Number(iss.minimum) <= 1 ? 'Добавьте хотя бы один элемент' : `Нужно не меньше ${String(iss.minimum)}`
+    if (iss.code === 'too_big' && iss.origin === 'array') return `Не больше ${String(iss.maximum)}`
+    return undefined
+  },
+})
 
 export const PACK_SCHEMA_VERSION = 1
 
@@ -24,8 +36,13 @@ export const safeText = (max = 4000) =>
     .refine((s) => !HTML_RE.test(s), 'HTML-разметка запрещена')
     .refine((s) => !DANGEROUS_RE.test(s), 'Опасная схема URL запрещена')
 
-const shortText = safeText(300)
-const longText = safeText(8000)
+const filled = (s: string) => s.trim().length > 0
+/** Обязательный текст: пустая строка или одни пробелы — ошибка (иначе пакет с пустыми заданиями прошёл бы проверку). */
+const shortText = safeText(300).refine(filled, 'Заполните поле')
+const longText = safeText(8000).refine(filled, 'Заполните поле')
+/** Текст, который может быть пустым (описания по умолчанию, части предложения вокруг пропуска). */
+const anyShortText = safeText(300)
+const anyLongText = safeText(8000)
 
 export const contentStatus = z.enum(['draft', 'reviewed'])
 export type ContentStatus = z.infer<typeof contentStatus>
@@ -82,7 +99,7 @@ export const skillSchema = z.object({
   /** Родитель только для отображения; prerequisites — отдельно. */
   parentId: contentId.optional(),
   title: shortText,
-  description: longText.default(''),
+  description: anyLongText.default(''),
   prerequisiteIds: z.array(contentId).default([]),
   lessonIds: z.array(contentId).default([]),
   dimensionSet: z.enum(['grammar', 'word']).default('grammar'),
@@ -99,7 +116,7 @@ export const grammarSchema = z.object({
   meaningRu: shortText,
   formation: longText,
   usage: longText,
-  restrictions: longText.default(''),
+  restrictions: anyLongText.default(''),
   register: z.enum(['neutral', 'polite', 'casual', 'formal', 'written']),
   examples: z.array(example).min(1),
   contrasts: z.array(z.object({ withId: contentId.optional(), note: shortText })).default([]),
@@ -119,7 +136,7 @@ export const particleSchema = z.object({
   explanation: longText,
   examples: z.array(example).min(1),
   contrasts: z.array(z.object({ withId: contentId.optional(), note: shortText })).default([]),
-  restrictions: longText.default(''),
+  restrictions: anyLongText.default(''),
   sourceIds: z.array(contentId).default([]),
   status: contentStatus.default('draft'),
   retired: z.boolean().optional(),
@@ -222,7 +239,9 @@ export const exerciseSchema = z.discriminatedUnion('type', [
   z.object({
     ...exerciseBase,
     type: z.literal('fill_blank'),
-    payload: z.object({ before: shortText, after: shortText, translation: shortText.optional() }),
+    payload: z
+      .object({ before: anyShortText, after: anyShortText, translation: shortText.optional() })
+      .refine((p) => filled(p.before) || filled(p.after), { message: 'Нужен текст до или после пропуска', path: ['before'] }),
     answerSpec: textAnswer,
   }),
   z.object({
@@ -323,7 +342,7 @@ export const topicSchema = z.object({
   level: z.string(),
   order: z.number().int(),
   title: shortText,
-  description: longText.default(''),
+  description: anyLongText.default(''),
   lessonIds: z.array(contentId).default([]),
   wordIds: z.array(contentId).default([]),
   kanjiIds: z.array(contentId).default([]),

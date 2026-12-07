@@ -12,7 +12,7 @@ export default function SkillsPage() {
   const graph = params.get('view') === 'graph'
   const tree = useLiveQuery(() => loadSkillTree(profile.id, profile.activeLanguageId), [profile.id, profile.activeLanguageId])
   if (!tree) return <Loading />
-  if (!tree.categories.length && !tree.orphans.length)
+  if (!tree.categories.length)
     return (
       <Page title="Навыки">
         <Empty title="Навыков пока нет">Установите учебный пакет в настройках.</Empty>
@@ -37,13 +37,12 @@ export default function SkillsPage() {
         ))}
       </div>
       {graph ? (
-        <SkillGraph items={[...tree.categories.flatMap((c) => c.leaves), ...tree.orphans]} />
+        <SkillGraph items={tree.categories.flatMap((c) => c.leaves)} />
       ) : (
         <>
           {tree.categories.map((c) => (
             <CategoryBlock key={c.category.id} view={c} />
           ))}
-          {tree.orphans.length > 0 && <CategoryBlock view={{ category: { title: 'Прочее' } as CategoryView['category'], leaves: tree.orphans, average: 0, mastered: 0 }} />}
         </>
       )}
     </Page>

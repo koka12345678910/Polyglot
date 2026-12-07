@@ -1,48 +1,59 @@
 /**
- * Текст с фуриганой. Разметка контента: {漢字|かんじ}. Никакого HTML —
- * разбираем строку и строим React-узлы.
+ * Текст с фуриганой и словарными ссылками. Разметка контента: {漢字|かんじ}, [[表示|id]]
+ * (см. content/markup.ts). Никакого HTML — разбираем строку и строим React-узлы.
  */
-import { Fragment, type ReactNode } from 'react'
+import { createContext, Fragment, useContext, type ReactNode } from 'react'
+import { parseMarkup, type InlinePart } from '@/content/markup'
 import { useFurigana } from '@/app/profileContext'
+import { useWordPeek } from './wordPeekStore'
 
-const RUBY_RE = /\{([^{}|]+)\|([^{}|]+)\}/g
+export { stripMarkup as stripRuby } from '@/content/markup'
 
-export function parseRuby(text: string): ({ base: string; rt: string } | string)[] {
-  const out: ({ base: string; rt: string } | string)[] = []
-  let last = 0
-  for (const m of text.matchAll(RUBY_RE)) {
-    const idx = m.index ?? 0
-    if (idx > last) out.push(text.slice(last, idx))
-    out.push({ base: m[1] as string, rt: m[2] as string })
-    last = idx + m[0].length
-  }
-  if (last < text.length) out.push(text.slice(last))
-  return out
-}
+/** Можно ли открывать словарные ссылки (в экзамене — нет: это подсказка). */
+export const MarkupLinksContext = createContext(true)
 
-/** Убрать разметку фуриганы: {漢字|かんじ} → 漢字 (или чтение). */
-export function stripRuby(text: string, mode: 'base' | 'reading' = 'base'): string {
-  return text.replace(RUBY_RE, (_, base: string, rt: string) => (mode === 'base' ? base : rt))
-}
-
-export function Ruby({ text, className, furigana }: { text: string; className?: string; furigana?: boolean }) {
-  const pref = useFurigana()
-  const show = furigana ?? pref
-  const parts = parseRuby(text)
-  const nodes: ReactNode[] = parts.map((p, i) =>
+function renderInline(parts: InlinePart[], show: boolean, keyPrefix: string): ReactNode[] {
+  return parts.map((p, i) =>
     typeof p === 'string' ? (
-      <Fragment key={i}>{p}</Fragment>
+      <Fragment key={`${keyPrefix}${i}`}>{p}</Fragment>
     ) : show ? (
-      <ruby key={i}>
+      <ruby key={`${keyPrefix}${i}`}>
         {p.base}
         <rp>(</rp>
         <rt>{p.rt}</rt>
         <rp>)</rp>
       </ruby>
     ) : (
-      <Fragment key={i}>{p.base}</Fragment>
+      <Fragment key={`${keyPrefix}${i}`}>{p.base}</Fragment>
     ),
   )
+}
+
+export function Ruby({ text, className, furigana }: { text: string; className?: string; furigana?: boolean }) {
+  const pref = useFurigana()
+  const linksEnabled = useContext(MarkupLinksContext)
+  const open = useWordPeek((s) => s.open)
+  const show = furigana ?? pref
+  const nodes: ReactNode[] = parseMarkup(text).map((t, i) => {
+    if (typeof t === 'string' || !('link' in t)) return renderInline([t], show, `${i}-`)
+    const inner = renderInline(t.parts, show, `${i}-`)
+    if (!linksEnabled) return <Fragment key={i}>{inner}</Fragment>
+    const label = t.parts.map((p) => (typeof p === 'string' ? p : p.base)).join('')
+    return (
+      <button
+        key={i}
+        type="button"
+        className="word-link"
+        aria-label={`${label} — открыть в словаре`}
+        onClick={(e) => {
+          e.stopPropagation()
+          open(t.link)
+        }}
+      >
+        {inner}
+      </button>
+    )
+  })
   return (
     <span lang="ja" className={className ? `ja ${className}` : 'ja'}>
       {nodes}
@@ -50,8 +61,13 @@ export function Ruby({ text, className, furigana }: { text: string; className?: 
   )
 }
 
-/** Текст, где японские фрагменты могут содержать разметку фуриганы (смешанный русский/японский). */
+/** Текст, где японские фрагменты могут содержать разметку (смешанный русский/японский). */
 export function MixedText({ text }: { text: string }) {
-  if (!text.includes('{')) return <>{text}</>
+  if (!text.includes('{') && !text.includes('[[')) return <>{text}</>
   return <Ruby text={text} />
+}
+
+/** Разбор только фуриганы (ссылки разворачиваются в свой текст). */
+export function parseRuby(text: string): InlinePart[] {
+  return parseMarkup(text).flatMap((t) => (typeof t === 'string' || !('link' in t) ? [t] : t.parts))
 }

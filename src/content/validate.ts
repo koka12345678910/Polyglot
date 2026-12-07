@@ -6,6 +6,7 @@
 import type { z } from 'zod'
 import { findCycles } from '@/domain/mastery/dag'
 import { READINESS_SECTIONS } from '@/domain/exams/exam'
+import { collectMarkupRefs } from './markup'
 import {
   PACK_FILES,
   PACK_FILE_KEYS,
@@ -204,6 +205,16 @@ export function validatePack(data: PackData, opts: ValidateOptions = {}): Valida
       else warn('draft-in-exam', `Экзамен ${x.id}: ${drafts.length} из ${all.length} заданий в статусе draft`, `exams:${x.id}`)
     }
     if (x.kind === 'boss' && new Set(all).size < 20) warn('coverage', `Испытание ${x.id}: ${new Set(all).size} уникальных заданий (по ТЗ — 20)`)
+  }
+
+  // --- Словарные ссылки в тексте [[表示|id]] ---
+  for (const [kind, items] of collections) {
+    if (kind === 'media' || kind === 'sources') continue
+    for (const it of items) {
+      for (const id of new Set(collectMarkupRefs(it))) {
+        if (!has(wordIds, id) && !has(kanjiIds, id)) err('broken-ref', `Ссылка в тексте на ${id}: нет такого слова или кандзи`, `${kind}:${it.id}`)
+      }
+    }
   }
 
   // --- DAG ---

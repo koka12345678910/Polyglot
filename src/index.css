@@ -107,6 +107,22 @@ ruby rt {
   }
 }
 
+/* Словарные ссылки в тексте: кнопка, выглядящая как часть текста */
+.word-link {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline dotted var(--c-gold);
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 2px;
+}
+.word-link:hover {
+  background: var(--c-gold-soft);
+}
+
 /* Узлы графа навыков: видимый фокус внутри SVG */
 .skill-node:focus {
   outline: none;

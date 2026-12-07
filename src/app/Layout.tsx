@@ -1,7 +1,10 @@
+import { useEffect } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router'
 import { useSession } from './sessionStore'
 import { applyPendingUpdate } from '@/platform/pwa'
 import { Button } from '@/shared/ui/kit'
+import { WordPeekSheet } from '@/shared/ui/WordPeekSheet'
+import { useWordPeek } from '@/shared/ui/wordPeekStore'
 
 const NAV = [
   { to: '/', label: 'Сегодня', icon: '今' },
@@ -39,6 +42,8 @@ export function Layout() {
   const { pathname } = useLocation()
   // В уроке и повторении нижняя навигация скрыта, чтобы не отвлекать.
   const focusMode = /^\/(lesson|practice|cards\/review|exam\/)/.test(pathname)
+  // Панель словаря закрывается при переходе на другой экран
+  useEffect(() => useWordPeek.getState().close(), [pathname])
   return (
     <div className="safe-top min-h-dvh">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-surface focus:p-2">
@@ -49,6 +54,7 @@ export function Layout() {
       <div id="main">
         <Outlet />
       </div>
+      <WordPeekSheet />
       {!focusMode && (
         <nav aria-label="Основная навигация" className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 backdrop-blur">
           <ul className="mx-auto flex max-w-2xl">

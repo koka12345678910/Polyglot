@@ -324,7 +324,7 @@ describe('Кампания', () => {
 })
 
 describe('Миграция БД', () => {
-  it('v1 → v2: данные v1 сохраняются, появляются таблицы экзаменов и квестов', async () => {
+  it('v1 → текущая: данные v1 сохраняются, появляются таблицы экзаменов и квестов', async () => {
     const name = `migr-${Date.now()}`
     const v1 = new Dexie(name)
     v1.version(1).stores(SCHEMA_V1)
@@ -335,7 +335,7 @@ describe('Миграция БД', () => {
     const db = new PolyglotDB(name)
     setDb(db)
     await db.open()
-    expect(db.verno).toBe(2)
+    expect(db.verno).toBe(3)
     expect((await db.meta.get('probe'))?.value).toBe(42)
     expect(await db.examResults.count()).toBe(0)
     expect(await db.quests.count()).toBe(0)

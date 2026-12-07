@@ -4,6 +4,7 @@
  * Обновление сохраняет стабильные ID; исчезнувшие элементы помечаются retired.
  */
 import { readPackArchive } from '@/content/archive'
+import { mimeMatches, sniffMime } from '@/content/media'
 import type { PackData } from '@/content/schema'
 import { parsePackFiles, validatePack, type ValidationIssue, type ValidationReport } from '@/content/validate'
 import { sha256Hex } from '@/shared/lib/hash'
@@ -34,16 +35,16 @@ function cmpSemver(a: string, b: string): number {
   return 0
 }
 
-/** Все ID контента из других установленных пакетов (для ссылок через requires). */
-async function externalIds(ctx: Ctx, excludePackId: string): Promise<Set<string>> {
-  const ids = new Set<string>()
+/** Все ID контента из других установленных пакетов: ID → пакет (для ссылок и конфликтов). */
+export async function externalIdOwners(ctx: Ctx, excludePackId: string): Promise<Map<string, string>> {
+  const owners = new Map<string, string>()
   const { db } = ctx
-  for (const t of [db.skills, db.words, db.kanji, db.lessons, db.exercises, db.grammar, db.particles, db.sources, db.media, db.exams] as const) {
+  for (const t of [db.skills, db.words, db.kanji, db.lessons, db.exercises, db.grammar, db.particles, db.sources, db.media, db.exams, db.topics] as const) {
     await (t as typeof db.skills).each((r) => {
-      if (r.packId !== excludePackId) ids.add(r.id)
+      if (r.packId !== excludePackId) owners.set(r.id, r.packId)
     })
   }
-  return ids
+  return owners
 }
 
 export async function prepareImport(bytes: Uint8Array, ctx: Ctx = defaultCtx()): Promise<PreparedImport> {
@@ -65,9 +66,27 @@ export async function prepareImport(bytes: Uint8Array, ctx: Ctx = defaultCtx()):
   if (!parsed.data) return fail([...raw.issues, ...parsed.issues])
   const data = parsed.data
 
-  const ext = await externalIds(ctx, data.manifest.id)
+  const owners = await externalIdOwners(ctx, data.manifest.id)
+  const ext = new Set(owners.keys())
   const report = validatePack(data, { externalIds: ext, mediaPaths: new Set(raw.media.keys()) })
   report.issues.unshift(...raw.issues, ...parsed.issues)
+
+  // Пакет не может переопределить элементы другого пакета: установка затёрла бы чужой контент.
+  for (const key of ['skills', 'grammar', 'particles', 'words', 'kanji', 'lessons', 'exercises', 'topics', 'exams', 'sources', 'media'] as const) {
+    for (const it of data[key]) {
+      const owner = owners.get(it.id)
+      if (owner) report.issues.push({ level: 'error', code: 'id-conflict', message: `ID ${it.id} уже принадлежит пакету ${owner}`, path: `${key}:${it.id}` })
+    }
+  }
+  // Медиа проверяются по содержимому: сигнатура, размер и контрольная сумма из media.json.
+  for (const m of data.media) {
+    const bytes = raw.media.get(m.path)
+    if (!bytes) continue
+    if (!mimeMatches(m.mime, sniffMime(bytes)))
+      report.issues.push({ level: 'error', code: 'media-type', message: `${m.path}: содержимое не соответствует типу ${m.mime}`, path: `media:${m.id}` })
+    if (bytes.byteLength !== m.bytes || (await sha256Hex(bytes)) !== m.sha256)
+      report.issues.push({ level: 'error', code: 'media-checksum', message: `${m.path}: размер или sha256 не совпадает с media.json`, path: `media:${m.id}` })
+  }
 
   // Зависимости между пакетами
   for (const req of data.manifest.requires) {
@@ -165,7 +184,13 @@ export async function commitImport(prep: PreparedImport, ctx: Ctx = defaultCtx()
       })
       await db.media.bulkPut(mediaRecords)
 
-      if (data.manifest.language) await db.languages.put(data.manifest.language)
+      if (data.manifest.language) {
+        // Уровни объединяются: пакет не может «потерять» уровни, добавленные другими пакетами.
+        const prev = await db.languages.get(data.manifest.language.id)
+        const orderedLevels = [...data.manifest.language.orderedLevels]
+        for (const l of prev?.orderedLevels ?? []) if (!orderedLevels.includes(l)) orderedLevels.push(l)
+        await db.languages.put({ ...data.manifest.language, orderedLevels })
+      }
       await db.packs.put({
         id: packId,
         languageId: data.manifest.languageId,

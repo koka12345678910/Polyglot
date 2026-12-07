@@ -256,3 +256,42 @@ export interface MetaRecord {
   key: string
   value: unknown
 }
+
+/** Коллекции учебного пакета, которые редактирует редактор. */
+export type EditorCollection = 'skills' | 'grammar' | 'particles' | 'words' | 'kanji' | 'lessons' | 'exercises' | 'topics' | 'exams' | 'sources' | 'media'
+
+/**
+ * Черновик пакета в редакторе. Хранится отдельно от установленного контента;
+ * в учебную базу попадает только через публикацию (валидация + атомарный импорт).
+ * Элементы хранятся «как в JSON пакета» и могут быть временно невалидными.
+ */
+export interface EditorDraft {
+  id: string
+  manifest: {
+    id: string
+    languageId: string
+    version: string
+    title: string
+    description?: string
+    levels: string[]
+    /** Описание языка — только если его нет среди установленных или добавлены новые уровни. */
+    language?: { id: string; locale: string; title: string; levelScheme: string; orderedLevels: string[] }
+    licenses: { id: string; notice: string }[]
+  }
+  items: Record<EditorCollection, Record<string, unknown>[]>
+  /** Пакет, из которого создан черновик (редактирование установленного). */
+  basedOn: { packId: string; version: string } | null
+  createdAt: string
+  updatedAt: string
+  lastPublishedAt: string | null
+  lastPublishedVersion: string | null
+}
+
+/** Файл медиа черновика. key = `${draftId}|${path}`. Байты, а не Blob: надёжно клонируются в IndexedDB. */
+export interface EditorMediaRecord {
+  key: string
+  draftId: string
+  path: string
+  mime: string
+  bytes: Uint8Array
+}
