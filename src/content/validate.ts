@@ -238,10 +238,17 @@ export function validatePack(data: PackData, opts: ValidateOptions = {}): Valida
 
   // --- Покрытие ---
   const practicedSkills = new Set(data.exercises.flatMap((e) => e.skillIds))
+  const formatsBySkill = new Map<string, Set<string>>()
+  for (const e of data.exercises) for (const id of e.skillIds) formatsBySkill.set(id, (formatsBySkill.get(id) ?? new Set()).add(e.type))
   for (const s of data.skills) {
     if (s.kind === 'category') continue
     if (!practicedSkills.has(s.id)) warn('coverage', `Навык ${s.id} без упражнений`)
+    // ТЗ §6: минимум 3 разных формата практики на грамматический пункт и функцию частицы
+    else if ((s.kind === 'grammar' || s.kind === 'particle') && formatsBySkill.get(s.id)!.size < 3)
+      warn('coverage', `Навык ${s.id}: ${formatsBySkill.get(s.id)!.size} формат(а) практики (нужно не меньше 3)`)
   }
+  for (const w of data.words) if (w.examples.length === 0) warn('coverage', `Слово ${w.id} без примера`)
+  for (const k of data.kanji) if (k.wordIds.length === 0) warn('coverage', `Кандзи ${k.id} без слов (чтения учатся в словах)`)
 
   const stats: Record<string, number> = {}
   for (const [kind, items] of collections) stats[kind] = items.length

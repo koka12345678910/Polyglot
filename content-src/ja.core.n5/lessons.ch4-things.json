@@ -1,0 +1,47 @@
+[
+  {
+    "id": "ja.n5.lesson.kore",
+    "kind": "grammar",
+    "title": "これ・それ・あれ: что это?",
+    "estimatedMinutes": 20,
+    "skillIds": ["ja.n5.skill.kosoado-kore", "ja.n5.skill.vocab-things"],
+    "wordIds": ["ja.n5.word.kore", "ja.n5.word.sore", "ja.n5.word.are", "ja.n5.word.dore", "ja.n5.word.hon", "ja.n5.word.kaban", "ja.n5.word.tokei", "ja.n5.word.kasa", "ja.n5.word.enpitsu", "ja.n5.word.jisho", "ja.n5.word.shinbun", "ja.n5.word.zasshi", "ja.n5.word.tsukue", "ja.n5.word.isu"],
+    "sections": [
+      { "kind": "goal", "body": "Показывать на предметы и спрашивать, что это: **これ / それ / あれ / どれ**. Новые слова — вещи вокруг вас." },
+      { "kind": "theory", "title": "Три расстояния", "body": "Японский различает три зоны:\n\n- **これ** — рядом с говорящим («это»)\n- **それ** — рядом с собеседником («это, то у тебя»)\n- **あれ** — далеко от обоих («вон то»)\n- **どれ** — «который?» (выбор из трёх и более)\n\nЭто самостоятельные слова: これ**は**本です。 Если собеседник спрашивает о предмете в ваших руках словом それ, вы отвечаете これ." },
+      { "kind": "theory", "title": "Вопрос с どれ", "body": "После どれ нельзя ставить は: вопросительное слово не может быть темой. Говорят どれ**が**… или ставят どれ в конец: あなたの傘は どれですか — «Который ваш зонт?»" },
+      { "kind": "examples", "title": "Примеры", "items": [
+        { "ja": "これは {本|ほん}です。", "ru": "Это книга." },
+        { "ja": "それは {何|なん}ですか。— これは {時計|とけい}です。", "ru": "Что это у вас? — Это часы." },
+        { "ja": "あれは {先生|せんせい}の{車|くるま}です。", "ru": "Вон то — машина учителя." },
+        { "ja": "あなたの{傘|かさ}は どれですか。", "ru": "Который зонт ваш?" }
+      ] },
+      { "kind": "practice", "mode": "guided", "exerciseIds": ["ja.n5.ex.kore-choice-sore", "ja.n5.ex.kore-choice-are", "ja.n5.ex.vocab-things-match-1", "ja.n5.ex.kore-fill"] },
+      { "kind": "practice", "mode": "independent", "exerciseIds": ["ja.n5.ex.kore-answer", "ja.n5.ex.kore-reorder", "ja.n5.ex.vocab-things-match-2", "ja.n5.ex.kore-translate", "ja.n5.ex.reading-tokei", "ja.n5.ex.reading-jisho", "ja.n5.ex.reading-shinbun"] },
+      { "kind": "summary", "body": "**これ** — у меня, **それ** — у тебя, **あれ** — далеко от нас, **どれ** — который. Зона определяется по тому, кто говорит." }
+    ]
+  },
+  {
+    "id": "ja.n5.lesson.kono",
+    "kind": "grammar",
+    "title": "この・その・あの + существительное",
+    "estimatedMinutes": 20,
+    "skillIds": ["ja.n5.skill.kosoado-kono", "ja.n5.skill.kanji-things", "ja.n5.skill.reading-things", "ja.n5.skill.vocab-things"],
+    "wordIds": ["ja.n5.word.kono", "ja.n5.word.sono", "ja.n5.word.ano", "ja.n5.word.dono", "ja.n5.word.kuruma", "ja.n5.word.densha", "ja.n5.word.denwa"],
+    "kanjiIds": ["ja.kanji.sha", "ja.kanji.den", "ja.kanji.wa"],
+    "sections": [
+      { "kind": "goal", "body": "Говорить «эта книга», «тот человек»: **この / その / あの / どの + существительное**; понимать короткие ответы вроде **先生のです** «учителя»." },
+      { "kind": "theory", "title": "この, その, あの, どの", "body": "Зоны те же, что у これ・それ・あれ, но эти слова **не стоят сами по себе** — только перед существительным:\n\n- **この**本 — эта книга (у меня)\n- **その**傘 — этот зонт (у тебя)\n- **あの**人 — вон тот человек\n- **どの**車 — которая машина?\n\n「これ本」 и 「このは」 — ошибки." },
+      { "kind": "theory", "title": "の без существительного", "body": "Если предмет уже назван, после の его можно опустить: この傘は **先生の**です — «Этот зонт — учителя». だれの傘ですか — «Чей зонт?»" },
+      { "kind": "examples", "title": "Примеры", "items": [
+        { "ja": "この{本|ほん}は {私|わたし}のです。", "ru": "Эта книга — моя." },
+        { "ja": "あの{人|ひと}は だれですか。", "ru": "Кто вон тот человек?" },
+        { "ja": "その{電話|でんわ}は {田中|たなか}さんのですか。", "ru": "Этот телефон (у вас) — Танаки?" },
+        { "ja": "あの{車|くるま}は だれのですか。", "ru": "Чья вон та машина?" }
+      ] },
+      { "kind": "practice", "mode": "guided", "exerciseIds": ["ja.n5.ex.kono-choice-1", "ja.n5.ex.kono-fill-ano", "ja.n5.ex.kanji-sha"] },
+      { "kind": "practice", "mode": "independent", "exerciseIds": ["ja.n5.ex.kono-reorder", "ja.n5.ex.kono-multi", "ja.n5.ex.kono-dono", "ja.n5.ex.kono-translate", "ja.n5.ex.kanji-den", "ja.n5.ex.kanji-wa", "ja.n5.ex.reading-densha", "ja.n5.ex.reading-denwa", "ja.n5.ex.reading-things-q1", "ja.n5.ex.reading-things-q2", "ja.n5.ex.things-speaking"] },
+      { "kind": "summary", "body": "**この/その/あの/どの** — только с существительным; **これ/それ/あれ/どれ** — вместо него. 先生の(本)です — «учителя»." }
+    ]
+  }
+]

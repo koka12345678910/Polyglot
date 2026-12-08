@@ -66,7 +66,10 @@ export async function prepareImport(bytes: Uint8Array, ctx: Ctx = defaultCtx()):
   if (!parsed.data) return fail([...raw.issues, ...parsed.issues])
   const data = parsed.data
 
-  const owners = await externalIdOwners(ctx, data.manifest.id)
+  // Элементы заменяемых пакетов — не чужие: они перейдут к новому пакету. Ссылаться на них,
+  // не включив в пакет, нельзя: после замены они станут retired.
+  const superseded = new Set(data.manifest.supersedes.filter((id) => id !== data.manifest.id))
+  const owners = new Map([...(await externalIdOwners(ctx, data.manifest.id))].filter(([, owner]) => !superseded.has(owner)))
   const ext = new Set(owners.keys())
   const report = validatePack(data, { externalIds: ext, mediaPaths: new Set(raw.media.keys()) })
   report.issues.unshift(...raw.issues, ...parsed.issues)
@@ -99,6 +102,15 @@ export async function prepareImport(bytes: Uint8Array, ctx: Ctx = defaultCtx()):
   if (!data.manifest.language && !(await ctx.db.languages.get(data.manifest.languageId))) {
     report.issues.push({ level: 'error', code: 'language', message: `Язык ${data.manifest.languageId} не описан (manifest.language)` })
   }
+  for (const id of superseded) {
+    const old = await ctx.db.packs.get(id)
+    if (old)
+      report.issues.push({
+        level: 'warning',
+        code: 'supersedes',
+        message: `Заменит установленный пакет «${old.title}» (${id}): прогресс по совпадающим ID сохранится, остальные его элементы станут устаревшими`,
+      })
+  }
   report.ok = !report.issues.some((i) => i.level === 'error')
 
   const existing = (await ctx.db.packs.get(data.manifest.id)) ?? null
@@ -125,16 +137,20 @@ export async function commitImport(prep: PreparedImport, ctx: Ctx = defaultCtx()
   let retired = 0
 
   const tag = <T extends { id: string }>(items: T[]) => items.map((it) => ({ ...it, packId }))
+  const superseded = data.manifest.supersedes.filter((id) => id !== packId)
 
   try {
     await db.transaction('rw', CONTENT_TABLES.map((t) => db.table(t)), async () => {
       // Пометить retired то, что исчезло из новой версии (без каскадного удаления).
+      // Элементы заменяемых пакетов переходят к этому пакету: совпадающие перезапишутся, прочие — retired.
       const retire = async (table: string, newIds: Set<string>) => {
-        const old = await db.table(table).where('packId').equals(packId).primaryKeys()
-        for (const id of old as string[]) {
-          if (!newIds.has(id)) {
-            await db.table(table).update(id, { retired: true })
-            retired++
+        for (const owner of [packId, ...superseded]) {
+          const old = await db.table(table).where('packId').equals(owner).primaryKeys()
+          for (const id of old as string[]) {
+            if (!newIds.has(id)) {
+              await db.table(table).update(id, { retired: true, packId })
+              retired++
+            }
           }
         }
       }
@@ -183,6 +199,11 @@ export async function commitImport(prep: PreparedImport, ctx: Ctx = defaultCtx()
         }
       })
       await db.media.bulkPut(mediaRecords)
+      for (const owner of superseded) {
+        // Медиа заменённого пакета не удаляются (на них могут ссылаться личные карточки), а переходят к новому.
+        await db.media.where('packId').equals(owner).modify({ packId })
+        await db.packs.delete(owner)
+      }
 
       if (data.manifest.language) {
         // Уровни объединяются: пакет не может «потерять» уровни, добавленные другими пакетами.

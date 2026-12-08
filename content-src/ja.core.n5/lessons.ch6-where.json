@@ -1,0 +1,51 @@
+[
+  {
+    "id": "ja.n5.lesson.koko-aru",
+    "kind": "grammar",
+    "title": "ここ・そこ・あそこ и ある・いる",
+    "estimatedMinutes": 25,
+    "skillIds": ["ja.n5.skill.kosoado-koko", "ja.n5.skill.aru-iru", "ja.n5.skill.particle-ni-location", "ja.n5.skill.particle-ga-subject", "ja.n5.skill.vocab-home"],
+    "wordIds": ["ja.n5.word.koko", "ja.n5.word.soko", "ja.n5.word.asoko", "ja.n5.word.doko", "ja.n5.word.aru", "ja.n5.word.iru", "ja.n5.word.heya", "ja.n5.word.ie", "ja.n5.word.inu", "ja.n5.word.neko", "ja.n5.word.hako", "ja.n5.word.mado", "ja.n5.word.eki"],
+    "sections": [
+      { "kind": "goal", "body": "Спрашивать, где что находится (**どこ**), отвечать (**ここ / そこ / あそこ**) и говорить, что где есть: **место に N が あります / います**." },
+      { "kind": "theory", "title": "ここ, そこ, あそこ, どこ", "body": "Те же три зоны, что у これ・それ・あれ, но для **мест**:\n\n- **ここ** — здесь (у говорящего)\n- **そこ** — там (у собеседника)\n- **あそこ** — вон там (далеко от обоих)\n- **どこ** — где?\n\nN は どこですか — «Где N?» → N は あそこです." },
+      { "kind": "theory", "title": "ある и いる", "body": "Оба значат «быть, находиться», но:\n\n- **いる → います** — люди и животные\n- **ある → あります** — предметы, растения, здания\n\nОтрицание: いません / ありません." },
+      { "kind": "theory", "title": "に — место существования; が — что существует", "body": "**Место に + N が + あります/います** — «в месте есть N»:\n\n部屋**に** 猫**が** います — «В комнате (есть) кошка».\n\nに отмечает, **где** находится; с глаголами действия (食べる, 勉強する) место отмечается другой частицей — で, её функции будут отдельным навыком.\n\n**が** отмечает подлежащее как **новую** информацию. Вопрос «что?» тоже получает が: 何**が** ありますか." },
+      { "kind": "theory", "title": "Когда は, а когда が", "body": "- Новое: «Что в комнате?» → 部屋に 猫**が** います.\n- Известное: «Где кошка?» → 猫**は** 部屋に います.\n\nВо втором случае кошка уже тема разговора, поэтому は, и порядок слов меняется." },
+      { "kind": "examples", "title": "Примеры", "items": [
+        { "ja": "すみません、トイレは どこですか。— あそこです。", "ru": "Извините, где туалет? — Вон там." },
+        { "ja": "{部屋|へや}に テレビが あります。", "ru": "В комнате есть телевизор." },
+        { "ja": "{家|いえ}に {犬|いぬ}が います。", "ru": "Дома есть собака." },
+        { "ja": "{田中|たなか}さんは どこに いますか。— {駅|えき}に います。", "ru": "Где Танака? — На станции." },
+        { "ja": "ここに {本|ほん}は ありません。", "ru": "Здесь книги нет.", "note": "В отрицании が часто меняется на は." }
+      ] },
+      { "kind": "practice", "mode": "guided", "exerciseIds": ["ja.n5.ex.koko-choice-doko", "ja.n5.ex.koko-fill", "ja.n5.ex.ai-choice-neko", "ja.n5.ex.ni-contrast-1", "ja.n5.ex.ga-contrast-1", "ja.n5.ex.vocab-home-match"] },
+      { "kind": "practice", "mode": "independent", "exerciseIds": ["ja.n5.ex.koko-soko", "ja.n5.ex.koko-reorder", "ja.n5.ex.koko-translate", "ja.n5.ex.ai-multi", "ja.n5.ex.ai-fill", "ja.n5.ex.ai-conj-arimasen", "ja.n5.ex.ai-understand", "ja.n5.ex.ni-reorder", "ja.n5.ex.ni-fill", "ja.n5.ex.ga-vs-wa", "ja.n5.ex.ga-wa-pair", "ja.n5.ex.ga-translate", "ja.n5.ex.reading-heya", "ja.n5.ex.reading-eki"] },
+      { "kind": "summary", "body": "- **どこ** — где; ответ ここ/そこ/あそこ\n- **いる** — живое, **ある** — неживое\n- Место **に**, новое подлежащее **が**: 部屋に猫がいます\n- Известная тема — は: 猫は部屋にいます" }
+    ]
+  },
+  {
+    "id": "ja.n5.lesson.position",
+    "kind": "grammar",
+    "title": "На, под, в, перед: слова положения",
+    "estimatedMinutes": 20,
+    "skillIds": ["ja.n5.skill.position-words", "ja.n5.skill.kanji-position", "ja.n5.skill.reading-room", "ja.n5.skill.vocab-home"],
+    "wordIds": ["ja.n5.word.ue", "ja.n5.word.shita", "ja.n5.word.naka", "ja.n5.word.mae", "ja.n5.word.ushiro", "ja.n5.word.tonari", "ja.n5.word.yoko"],
+    "kanjiIds": ["ja.kanji.jou", "ja.kanji.ka", "ja.kanji.chuu", "ja.kanji.zen", "ja.kanji.go"],
+    "sections": [
+      { "kind": "goal", "body": "Точно описывать расположение: **N の 上 / 下 / 中 / 前 / 後ろ / となり / よこ に…**, и прочитать описание комнаты." },
+      { "kind": "theory", "title": "Ориентир の место", "body": "В японском нет предлогов «на, под, в». Вместо них — **существительные положения**, которые присоединяются к ориентиру через **の**:\n\n- 机の**上** — на столе (букв. «верх стола»)\n- 机の**下** — под столом\n- 箱の**中** — в коробке\n- 駅の**前** — перед станцией\n- 家の**後ろ** — за домом\n- 田中さんの**となり** — рядом с Танакой (по соседству)\n- 窓の**よこ** — сбоку от окна\n\nДальше — に и глагол существования: 机の上**に** 本が あります." },
+      { "kind": "theory", "title": "となり и よこ", "body": "**となり** — соседний объект того же рода: человек рядом с человеком, дом рядом с домом. **よこ** — просто «сбоку», без требования сходства: 箱の よこ に 猫が います." },
+      { "kind": "examples", "title": "Примеры", "items": [
+        { "ja": "{机|つくえ}の{上|うえ}に {時計|とけい}が あります。", "ru": "На столе есть часы." },
+        { "ja": "{猫|ねこ}は いすの{下|した}に います。", "ru": "Кошка под стулом." },
+        { "ja": "かばんの{中|なか}に {辞書|じしょ}が あります。", "ru": "В сумке есть словарь." },
+        { "ja": "{駅|えき}の{前|まえ}に タクシーが います。", "ru": "Перед станцией стоит такси.", "note": "Такси с водителем часто описывают глаголом いる." },
+        { "ja": "わたしの{家|いえ}の となりに {大学|だいがく}が あります。", "ru": "Рядом с моим домом есть университет." }
+      ] },
+      { "kind": "practice", "mode": "guided", "exerciseIds": ["ja.n5.ex.pos-match", "ja.n5.ex.pos-choice", "ja.n5.ex.kanji-jou", "ja.n5.ex.kanji-ka"] },
+      { "kind": "practice", "mode": "independent", "exerciseIds": ["ja.n5.ex.pos-fill", "ja.n5.ex.pos-reorder", "ja.n5.ex.ni-contrast-2", "ja.n5.ex.pos-translate", "ja.n5.ex.kanji-chuu", "ja.n5.ex.kanji-zen", "ja.n5.ex.kanji-go", "ja.n5.ex.reading-ushiro", "ja.n5.ex.reading-room-q1", "ja.n5.ex.reading-room-q2", "ja.n5.ex.where-speaking"] },
+      { "kind": "summary", "body": "**Ориентир の (上・下・中…) に N が あります/います**. Слова положения — существительные, поэтому нужны の и に. Первая часть курса N5 пройдена — переходите к испытанию главы." }
+    ]
+  }
+]

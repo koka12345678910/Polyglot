@@ -1,0 +1,11 @@
+{
+  "skills": { "languageId": "ja", "level": "N5" },
+  "grammar": { "level": "N5", "sourceIds": ["ja.src.original"] },
+  "particles": { "level": "N5", "sourceIds": ["ja.src.original"] },
+  "words": { "languageId": "ja", "level": "N5", "sourceIds": ["ja.src.original"] },
+  "kanji": { "level": "N5", "sourceIds": ["ja.src.original"] },
+  "lessons": { "level": "N5" },
+  "exercises": { "level": "N5", "sourceIds": ["ja.src.original"] },
+  "topics": { "level": "N5" },
+  "exams": { "level": "N5" }
+}

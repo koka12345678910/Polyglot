@@ -1,0 +1,7 @@
+[
+{"id":"ja.kanji.nichi","character":"日","meaningsRu":["солнце","день"],"onyomi":["ニチ","ジツ"],"kunyomi":["ひ","か"],"radical":"日","components":[],"strokes":4,"wordIds":["ja.n5.word.nihon","ja.n5.word.nihonjin","ja.n5.word.nihongo"],"similar":["目","白"],"mnemonicRu":"Окошко с солнцем внутри."},
+{"id":"ja.kanji.hon","character":"本","meaningsRu":["книга","основа, начало"],"onyomi":["ホン"],"kunyomi":["もと"],"radical":"木","components":["木","一"],"strokes":5,"wordIds":["ja.n5.word.hon","ja.n5.word.nihon","ja.n5.word.nihonjin","ja.n5.word.nihongo"],"similar":["木","体"],"mnemonicRu":"Дерево 木 с чертой у корня — «основа»."},
+{"id":"ja.kanji.hito","character":"人","meaningsRu":["человек"],"onyomi":["ジン","ニン"],"kunyomi":["ひと"],"radical":"人","components":[],"strokes":2,"wordIds":["ja.n5.word.hito","ja.n5.word.nihonjin","ja.n5.word.roshiajin"],"similar":["入","八"],"mnemonicRu":"Шагающий человек."},
+{"id":"ja.kanji.gaku","character":"学","meaningsRu":["учёба","наука"],"onyomi":["ガク"],"kunyomi":["まな(ぶ)"],"radical":"子","components":["⺍","冖","子"],"strokes":8,"wordIds":["ja.n5.word.gakusei","ja.n5.word.daigaku"],"similar":["字"],"mnemonicRu":"Ребёнок 子 под крышей школы."},
+{"id":"ja.kanji.sei","character":"生","meaningsRu":["жизнь","рождение","сырой"],"onyomi":["セイ","ショウ"],"kunyomi":["い(きる)","う(まれる)","なま"],"radical":"生","components":[],"strokes":5,"wordIds":["ja.n5.word.gakusei","ja.n5.word.sensei"],"similar":["牛","主"],"mnemonicRu":"Росток пробивается из земли."}
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "ja.n5.lesson.intro-2",
+    "kind": "grammar",
+    "title": "Вопросы: か, だれ, 何, も",
+    "estimatedMinutes": 20,
+    "skillIds": ["ja.n5.skill.particle-ka-question", "ja.n5.skill.question-words", "ja.n5.skill.particle-mo-also", "ja.n5.skill.vocab-intro", "ja.n5.skill.kanji-intro-2"],
+    "wordIds": ["ja.n5.word.anata", "ja.n5.word.namae", "ja.n5.word.dare", "ja.n5.word.nani", "ja.n5.word.hai", "ja.n5.word.iie", "ja.n5.word.kuni", "ja.n5.word.roshia", "ja.n5.word.roshiajin", "ja.n5.word.hajimemashite", "ja.n5.word.yoroshiku"],
+    "kanjiIds": ["ja.kanji.mei", "ja.kanji.nan", "ja.kanji.koku"],
+    "sections": [
+      { "kind": "goal", "body": "Научиться задавать вопросы «да/нет» с **か**, спрашивать **だれ** «кто» и **何** «что», отвечать **はい/いいえ** и говорить «тоже» с **も**." },
+      { "kind": "theory", "title": "Вопрос с か", "body": "Чтобы превратить утверждение в вопрос, добавьте **か** в конце: 学生です → 学生です**か**. Порядок слов не меняется.\n\nОтветы:\n- はい、学生です。 — Да, студент.\n- いいえ、学生じゃありません。 — Нет, не студент." },
+      { "kind": "theory", "title": "だれ и 何", "body": "Вопросительное слово ставится **на место ответа**:\n\n- 先生は 田中さんです → 先生は **だれ**ですか\n- お名前は アンナです → お名前は **何**ですか\n\nПеред です 何 читается **なん**. После вопросительного слова は не ставится: «だれは» — ошибка." },
+      { "kind": "theory", "title": "も — «тоже»", "body": "**も** заменяет は, когда сказуемое повторяется: 私は学生です。アンナさん**も**学生です。 — «Анна тоже студентка».\n\nも нельзя ставить вместе с は: «はも» — ошибка." },
+      { "kind": "examples", "title": "Примеры", "items": [
+        { "ja": "あの{人|ひと}は だれですか。", "ru": "Кто тот человек?" },
+        { "ja": "お{名前|なまえ}は {何|なん}ですか。", "ru": "Как вас зовут?", "note": "お — вежливая приставка к чужому имени." },
+        { "ja": "イワンさんは ロシア{人|じん}ですか。— はい、そうです。", "ru": "Иван русский? — Да, так и есть." },
+        { "ja": "{私|わたし}も ロシア{人|じん}です。", "ru": "Я тоже русский." },
+        { "ja": "はじめまして。アンナです。よろしくお{願|ねが}いします。", "ru": "Приятно познакомиться. Я Анна. Прошу любить и жаловать." }
+      ] },
+      { "kind": "practice", "mode": "guided", "exerciseIds": ["ja.n5.ex.ka-contrast-1", "ja.n5.ex.ka-understand-1", "ja.n5.ex.qw-choice-dare", "ja.n5.ex.mo-contrast-1", "ja.n5.ex.vocab-intro2-match", "ja.n5.ex.kanji-mei"] },
+      { "kind": "practice", "mode": "independent", "exerciseIds": ["ja.n5.ex.ka-answer-iie", "ja.n5.ex.ka-reorder-1", "ja.n5.ex.qw-fill-nan", "ja.n5.ex.qw-understand-nani", "ja.n5.ex.qw-reorder-dare", "ja.n5.ex.mo-understand-1", "ja.n5.ex.mo-fill-1", "ja.n5.ex.mo-multi-1", "ja.n5.ex.mo-translate-1", "ja.n5.ex.vocab-greet-choice", "ja.n5.ex.kanji-koku", "ja.n5.ex.kanji-nan", "ja.n5.ex.reading-namae", "ja.n5.ex.reading-roshiajin", "ja.n5.ex.intro2-speaking"] },
+      { "kind": "summary", "body": "- **か** в конце — вопрос «да/нет»\n- **だれ / 何(なん)** — на месте неизвестного, без は\n- **も** вместо は — «тоже»\n\nПри знакомстве: はじめまして → имя → よろしくお願いします." }
+    ]
+  },
+  {
+    "id": "ja.n5.lesson.intro-3",
+    "kind": "grammar",
+    "title": "Мой друг, наш учитель: частица の",
+    "estimatedMinutes": 20,
+    "skillIds": ["ja.n5.skill.particle-no-possession", "ja.n5.skill.reading-intro", "ja.n5.skill.vocab-intro", "ja.n5.skill.kanji-intro-2"],
+    "wordIds": ["ja.n5.word.daigaku", "ja.n5.word.kaishain", "ja.n5.word.isha", "ja.n5.word.tomodachi", "ja.n5.word.nihongo"],
+    "kanjiIds": ["ja.kanji.dai", "ja.kanji.sen"],
+    "sections": [
+      { "kind": "goal", "body": "Связывать существительные частицей **の** («мой друг», «студент университета», «учитель японского») и прочитать короткий рассказ о себе." },
+      { "kind": "theory", "title": "N1 の N2", "body": "**の** соединяет два существительных. Главное слово — **второе**, первое его уточняет:\n\n- 私**の**友だち — мой друг (принадлежность)\n- 大学**の**学生 — студент университета (где)\n- 日本語**の**先生 — учитель японского (какой)\n\nПоменяв местами, получите другой смысл: 先生の日本語 — «японский язык учителя»." },
+      { "kind": "theory", "title": "Местоимения с の", "body": "Притяжательных местоимений в японском нет: «мой» — 私の, «ваш» — 田中さんの. Если ясно, о ком речь, の-группу часто опускают: (私の)名前はアンナです." },
+      { "kind": "examples", "title": "Примеры", "items": [
+        { "ja": "{私|わたし}の{名前|なまえ}は イワンです。", "ru": "Меня зовут Иван." },
+        { "ja": "アンナさんは {大学|だいがく}の{学生|がくせい}です。", "ru": "Анна — студентка университета." },
+        { "ja": "{田中|たなか}さんは {日本語|にほんご}の{先生|せんせい}です。", "ru": "Танака — преподаватель японского." },
+        { "ja": "{私|わたし}の{友|とも}だちは {医者|いしゃ}です。", "ru": "Мой друг — врач." }
+      ] },
+      { "kind": "practice", "mode": "guided", "exerciseIds": ["ja.n5.ex.no-contrast-1", "ja.n5.ex.no-choice-order", "ja.n5.ex.vocab-intro3-match", "ja.n5.ex.kanji-dai"] },
+      { "kind": "practice", "mode": "independent", "exerciseIds": ["ja.n5.ex.no-reorder-1", "ja.n5.ex.no-fill-1", "ja.n5.ex.kanji-sen", "ja.n5.ex.reading-daigaku", "ja.n5.ex.reading-nihongo", "ja.n5.ex.reading-intro-q1", "ja.n5.ex.reading-intro-q2", "ja.n5.ex.intro3-speaking"] },
+      { "kind": "summary", "body": "**N1 の N2** — «N2, который относится к N1». Главное слово всегда справа. Глава «Знакомство» почти пройдена: впереди испытание главы." }
+    ]
+  }
+]

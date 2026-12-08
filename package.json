@@ -13,6 +13,7 @@
     "test:e2e": "playwright test",
     "content:validate": "tsx scripts/content-validate.ts",
     "content:build": "tsx scripts/content-build.ts",
+    "content:coverage": "tsx scripts/content-coverage.ts",
     "icons": "node scripts/gen-icons.mjs"
   },
   "author": "",

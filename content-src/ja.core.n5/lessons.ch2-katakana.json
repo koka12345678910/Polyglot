@@ -1,0 +1,70 @@
+[
+  {
+    "id": "ja.n5.lesson.katakana-1",
+    "kind": "kana",
+    "title": "Катакана 1: ряды ア–ノ",
+    "estimatedMinutes": 15,
+    "skillIds": ["ja.n5.skill.kana-katakana-1"],
+    "sections": [
+      { "kind": "goal", "body": "Выучить первые 25 знаков катаканы — ряды **ア, カ, サ, タ, ナ** — и различать коварные пары **シ/ツ** и **ソ/ン**." },
+      { "kind": "theory", "title": "Зачем катакана", "body": "Катакана передаёт те же звуки, что хирагана, но используется для **заимствований** (コーヒー «кофе»), **иностранных имён и стран** (ロシア), звукоподражаний и выделения. Знаки угловатые; некоторые похожи на хирагану: カ/か, キ/き, ヘ/へ." },
+      { "kind": "theory", "title": "Ряды ア, カ, サ, タ, ナ", "body": "- ア a, イ i, ウ u, エ e, オ o\n- カ ka, キ ki, ク ku, ケ ke, コ ko\n- サ sa, シ shi, ス su, セ se, ソ so\n- タ ta, チ chi, ツ tsu, テ te, ト to\n- ナ na, ニ ni, ヌ nu, ネ ne, ノ no" },
+      { "kind": "theory", "title": "シ, ツ, ソ, ン", "body": "- **シ shi**: две черточки слева, длинная черта **снизу вверх**\n- **ツ tsu**: черточки сверху, длинная черта **сверху вниз**\n- **ソ so**: одна черточка, черта сверху вниз\n- **ン n** (следующий урок): одна черточка, черта снизу вверх\n\nПри чтении печатного текста смотрите на наклон черточек: у シ и ン они ближе к горизонтали." },
+      { "kind": "examples", "title": "Слова", "items": [
+        { "ja": "アイス", "ru": "мороженое" },
+        { "ja": "テニス", "ru": "теннис" },
+        { "ja": "ココア", "ru": "какао" },
+        { "ja": "スイス", "ru": "Швейцария" }
+      ] },
+      { "kind": "practice", "mode": "guided", "exerciseIds": ["ja.n5.ex.kata1-match-vowels", "ja.n5.ex.kata1-match-ka-sa", "ja.n5.ex.kata1-type-aisu"] },
+      { "kind": "practice", "mode": "independent", "exerciseIds": ["ja.n5.ex.kata1-choice-shi-tsu", "ja.n5.ex.kata1-choice-so", "ja.n5.ex.kata1-match-ta-na", "ja.n5.ex.kata1-type-tenisu", "ja.n5.ex.kata1-type-kokoa", "ja.n5.ex.kata1-type-suisu"] },
+      { "kind": "summary", "body": "25 знаков катаканы пройдены. Если путаете **シ/ツ**, вспомните направление длинной черты: シ — вверх, ツ — вниз." }
+    ]
+  },
+  {
+    "id": "ja.n5.lesson.katakana-2",
+    "kind": "kana",
+    "title": "Катакана 2: ряды ハ–ン и звонкие",
+    "estimatedMinutes": 15,
+    "skillIds": ["ja.n5.skill.kana-katakana-2"],
+    "sections": [
+      { "kind": "goal", "body": "Выучить остальные знаки катаканы — **ハ, マ, ヤ, ラ, ワ, ン** — и знаки с ゛ и ゜: **ガ, パ, バ**." },
+      { "kind": "theory", "title": "Ряды ハ–ワ", "body": "- ハ ha, ヒ hi, フ fu, ヘ he, ホ ho\n- マ ma, ミ mi, ム mu, メ me, モ mo\n- ヤ ya, ユ yu, ヨ yo\n- ラ ra, リ ri, ル ru, レ re, ロ ro\n- ワ wa, ヲ o (почти не встречается), ン n" },
+      { "kind": "theory", "title": "Звонкие и ёон", "body": "Дакутэн и хандакутэн работают так же, как в хирагане: カ→ガ ga, サ→ザ za, タ→ダ da, ハ→バ ba, ハ→パ pa. Маленькие ャ ュ ョ: シャ sha, チョ cho, ジュ ju." },
+      { "kind": "theory", "title": "Похожие знаки", "body": "- フ fu / ワ wa / ク ku — смотрите на короткую черту\n- ロ ro похож на кандзи 口 «рот», но меньше\n- ル ru / レ re — у ル две черты\n- ユ yu / コ ko — у ユ нижняя черта выходит вправо" },
+      { "kind": "examples", "title": "Слова", "items": [
+        { "ja": "ホテル", "ru": "гостиница" },
+        { "ja": "カメラ", "ru": "фотоаппарат" },
+        { "ja": "パン", "ru": "хлеб" },
+        { "ja": "バス", "ru": "автобус" },
+        { "ja": "ロシア", "ru": "Россия" }
+      ] },
+      { "kind": "practice", "mode": "guided", "exerciseIds": ["ja.n5.ex.kata2-match-ha-ma", "ja.n5.ex.kata2-choice-n", "ja.n5.ex.kata2-type-pen"] },
+      { "kind": "practice", "mode": "independent", "exerciseIds": ["ja.n5.ex.kata2-match-ra-n", "ja.n5.ex.kata2-choice-wa", "ja.n5.ex.kata2-choice-dakuten", "ja.n5.ex.kata2-type-hoteru", "ja.n5.ex.kata2-type-kamera", "ja.n5.ex.kata2-type-basu", "ja.n5.ex.kata2-type-roshia"] },
+      { "kind": "summary", "body": "Вся основная катакана пройдена. Дальше — правила записи заимствований: ー, маленькая ッ и типичные изменения звуков." }
+    ]
+  },
+  {
+    "id": "ja.n5.lesson.katakana-3",
+    "kind": "kana",
+    "title": "Катакана 3: заимствованные слова",
+    "estimatedMinutes": 20,
+    "skillIds": ["ja.n5.skill.kana-katakana-loan", "ja.n5.skill.vocab-loanwords"],
+    "wordIds": ["ja.n5.word.koohii", "ja.n5.word.terebi", "ja.n5.word.nooto", "ja.n5.word.pen", "ja.n5.word.boorupen", "ja.n5.word.basu", "ja.n5.word.takushii", "ja.n5.word.hoteru", "ja.n5.word.resutoran", "ja.n5.word.teeburu", "ja.n5.word.kamera", "ja.n5.word.toire"],
+    "sections": [
+      { "kind": "goal", "body": "Читать и понимать 12 частых заимствований, знать правила **ー** (долгий гласный) и **ッ** (удвоение) в катакане." },
+      { "kind": "theory", "title": "Черта ー", "body": "В катакане долгий гласный обычно пишется чертой **ー**: コーヒー koohii, テーブル teeburu, タクシー takushii. При наборе латиницей удваивайте гласную (koohii) или ставьте дефис (ko-hi-)." },
+      { "kind": "theory", "title": "Маленькая ッ и вставные гласные", "body": "Удвоенный согласный — маленькая **ッ**: ベッド beddo «кровать».\n\nЯпонский слог почти всегда кончается гласной, поэтому в заимствованиях между согласными появляются гласные: «ресторан» → レストラン re-su-to-ra-n, «отель» → ホテル ho-te-ru. После t и d обычно вставляется o: ト, ド." },
+      { "kind": "theory", "title": "Ложные друзья", "body": "Значение заимствования может отличаться от исходного: **ノート** — «тетрадь», а не ноутбук; **テーブル** — обеденный или журнальный стол, а письменный стол — 机 つくえ. Учите значение по японскому слову, а не по английскому." },
+      { "kind": "examples", "title": "Примеры", "items": [
+        { "ja": "コーヒーを{飲|の}みます。", "ru": "Пью кофе." },
+        { "ja": "わたしの カメラです。", "ru": "Это мой фотоаппарат." },
+        { "ja": "トイレは どこですか。", "ru": "Где туалет?" },
+        { "ja": "これは わたしの ボールペンです。", "ru": "Это моя шариковая ручка." }
+      ] },
+      { "kind": "practice", "mode": "guided", "exerciseIds": ["ja.n5.ex.kata3-choice-choonpu", "ja.n5.ex.kata3-match-loan", "ja.n5.ex.kata3-type-koohii"] },
+      { "kind": "practice", "mode": "independent", "exerciseIds": ["ja.n5.ex.kata3-choice-beddo", "ja.n5.ex.kata3-choice-nooto", "ja.n5.ex.kata3-choice-resutoran", "ja.n5.ex.kata3-multi-katakana", "ja.n5.ex.kata3-type-takushii", "ja.n5.ex.kata3-type-boorupen", "ja.n5.ex.kata3-type-beddo", "ja.n5.ex.kata3-type-teeburu"] },
+      { "kind": "summary", "body": "Катакана пройдена. **ー** — долгий гласный, **ッ** — удвоение, значение заимствования проверяйте в словаре. Новые слова попали в карточки — повторяйте их в разделе «Карточки»." }
+    ]
+  }
+]

@@ -76,6 +76,11 @@ export const manifestSchema = z.object({
   demo: z.boolean().optional(),
   language: languageSchema.optional(),
   requires: z.array(z.object({ id: contentId, minVersion: z.string().optional() })).default([]),
+  /**
+   * Пакеты, которые этот пакет заменяет (например, демо → полный курс). Их элементы с теми же ID
+   * переходят к новому пакету вместе с прогрессом; остальные помечаются retired, сам пакет снимается.
+   */
+  supersedes: z.array(contentId).default([]),
   files: z.array(
     z.object({
       path: z.string().min(1).max(200),

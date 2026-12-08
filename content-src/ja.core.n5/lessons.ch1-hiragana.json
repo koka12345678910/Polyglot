@@ -1,0 +1,96 @@
+[
+  {
+    "id": "ja.n5.lesson.hiragana-1",
+    "kind": "kana",
+    "title": "Хирагана 1: ряды あ–な",
+    "estimatedMinutes": 15,
+    "skillIds": ["ja.n5.skill.kana-hiragana-1"],
+    "sections": [
+      { "kind": "goal", "body": "Выучить первые 25 знаков хираганы — ряды **あ, か, さ, た, な** — и прочитать короткие слова из них." },
+      { "kind": "theory", "title": "Что такое хирагана", "body": "Японский пишут тремя системами: **хираганой** (грамматические окончания, частицы, исконные слова), **катаканой** (заимствования) и **кандзи** (иероглифы). Начинают с хираганы: ею можно записать любое японское слово.\n\nОдин знак хираганы — это обычно слог: гласный (あ a) или согласный + гласный (か ka). Таблица читается по строкам гласных a, i, u, e, o." },
+      { "kind": "theory", "title": "Ряды あ, か, さ, た, な", "body": "- あ a, い i, う u, え e, お o\n- か ka, き ki, く ku, け ke, こ ko\n- さ sa, し **shi**, す su, せ se, そ so\n- た ta, ち **chi**, つ **tsu**, て te, と to\n- な na, に ni, ぬ nu, ね ne, の no\n\nИсключения выделены: し читается «си», ち — «ти», つ — «цу». う в конце слога часто звучит очень кратко, а え — как русское «э»." },
+      { "kind": "theory", "title": "Как набирать ответы", "body": "В заданиях на набор можно писать латиницей: приложение само превратит **sakana** в **さかな**. Для し можно набрать shi или si, для つ — tsu или tu." },
+      { "kind": "examples", "title": "Слова из этих знаков", "items": [
+        { "ja": "いぬ", "ru": "собака", "note": "i + nu" },
+        { "ja": "さかな", "ru": "рыба" },
+        { "ja": "なつ", "ru": "лето" },
+        { "ja": "くつ", "ru": "обувь" },
+        { "ja": "ちかてつ", "ru": "метро", "note": "chi-ka-te-tsu" }
+      ] },
+      { "kind": "practice", "mode": "guided", "exerciseIds": ["ja.n5.ex.hira1-choice-shi", "ja.n5.ex.hira1-match-vowels", "ja.n5.ex.hira1-match-ka", "ja.n5.ex.hira1-type-inu"] },
+      { "kind": "practice", "mode": "independent", "exerciseIds": ["ja.n5.ex.hira1-choice-tsu", "ja.n5.ex.hira1-match-sa-ta", "ja.n5.ex.hira1-choice-nu", "ja.n5.ex.hira1-type-sakana", "ja.n5.ex.hira1-type-kutsu", "ja.n5.ex.hira1-type-natsu", "ja.n5.ex.hira1-type-chikatetsu"] },
+      { "kind": "summary", "body": "Вы знаете 25 знаков. Запомните три особых чтения: **し shi, ち chi, つ tsu**. Повторяйте таблицу вслух по строкам — это быстрее, чем по одному знаку." }
+    ]
+  },
+  {
+    "id": "ja.n5.lesson.hiragana-2",
+    "kind": "kana",
+    "title": "Хирагана 2: ряды は–わ и ん",
+    "estimatedMinutes": 15,
+    "skillIds": ["ja.n5.skill.kana-hiragana-2"],
+    "sections": [
+      { "kind": "goal", "body": "Выучить оставшиеся знаки основной таблицы — ряды **は, ま, や, ら, わ** и слоговое **ん** — и читать слова из всех 46 знаков." },
+      { "kind": "theory", "title": "Ряды は, ま, や, ら, わ", "body": "- は ha, ひ hi, ふ **fu**, へ he, ほ ho\n- ま ma, み mi, む mu, め me, も mo\n- や ya, ゆ yu, よ yo (только три знака)\n- ら ra, り ri, る ru, れ re, ろ ro\n- わ wa, を **o**, ん **n**\n\nふ — мягкий звук между «ф» и «х». Ряд ら звучит между русскими «р» и «л». を читается «о» и используется почти только как частица (урок 4)." },
+      { "kind": "theory", "title": "Слоговое ん", "body": "**ん** — отдельный знак и отдельная мора: ほん (hon) — две моры, ほ + ん. Слово с ん не начинается. При наборе в конце слова пишите **nn**, если приложение не распознало одиночное n." },
+      { "kind": "theory", "title": "Похожие знаки", "body": "- れ re, ね ne, わ wa — одинаковая левая часть\n- る ru (с петлёй) и ろ ro (без петли)\n- ぬ nu (с петлёй) и め me (без петли)\n- は ha и ほ ho — у ほ сверху лишняя черта" },
+      { "kind": "examples", "title": "Слова", "items": [
+        { "ja": "やま", "ru": "гора" },
+        { "ja": "へや", "ru": "комната" },
+        { "ja": "わたし", "ru": "я" },
+        { "ja": "ふゆ", "ru": "зима" },
+        { "ja": "ほん", "ru": "книга" }
+      ] },
+      { "kind": "practice", "mode": "guided", "exerciseIds": ["ja.n5.ex.hira2-match-ha", "ja.n5.ex.hira2-match-ma-ya", "ja.n5.ex.hira2-choice-n", "ja.n5.ex.hira2-type-yama"] },
+      { "kind": "practice", "mode": "independent", "exerciseIds": ["ja.n5.ex.hira2-match-ra", "ja.n5.ex.hira2-choice-re", "ja.n5.ex.hira2-choice-me", "ja.n5.ex.hira2-type-heya", "ja.n5.ex.hira2-type-watashi", "ja.n5.ex.hira2-type-fuyu", "ja.n5.ex.hira2-type-kuruma", "ja.n5.ex.hira2-type-hon"] },
+      { "kind": "summary", "body": "Основная таблица (46 знаков) пройдена. Самые частые ошибки — похожие пары **れ/ね/わ, る/ろ, ぬ/め**. Следующий шаг — значки, которые меняют звук: が, ぱ, きゃ." }
+    ]
+  },
+  {
+    "id": "ja.n5.lesson.hiragana-3",
+    "kind": "kana",
+    "title": "Хирагана 3: дакутэн, хандакутэн, ёон",
+    "estimatedMinutes": 15,
+    "skillIds": ["ja.n5.skill.kana-hiragana-dakuten"],
+    "sections": [
+      { "kind": "goal", "body": "Научиться читать звонкие слоги (**が, ざ, だ, ば**), слоги с «п» (**ぱ**) и слитные слоги с маленькими **ゃ, ゅ, ょ** (**きゃ, しょ, ちゅ**)." },
+      { "kind": "theory", "title": "Дакутэн ゛", "body": "Две черты справа сверху озвончают согласный:\n\n- か→が ga, さ→ざ za, た→だ da, は→ば ba\n- し→**じ ji**, ち→ぢ ji (редко), つ→づ zu (редко)\n\nВ обычных словах «дзи» и «дзу» пишутся じ и ず." },
+      { "kind": "theory", "title": "Хандакутэн ゜", "body": "Кружок ставится только в ряду は и даёт «п»: ぱ pa, ぴ pi, ぷ pu, ぺ pe, ぽ po." },
+      { "kind": "theory", "title": "Ёон: маленькие ゃ ゅ ょ", "body": "Знак ряда **i** (き, し, ち, に, ひ, み, り и их звонкие варианты) + **маленькая** ゃ/ゅ/ょ = один слог:\n\n- き + ゃ = きゃ kya\n- し + ょ = しょ sho\n- ち + ゃ = ちゃ cha\n- じ + ょ = じょ jo\n\nРазмер важен: きゃく kyaku (гость) — два слога, きやく kiyaku — три." },
+      { "kind": "examples", "title": "Слова", "items": [
+        { "ja": "がくせい", "ru": "студент" },
+        { "ja": "でんわ", "ru": "телефон" },
+        { "ja": "えんぴつ", "ru": "карандаш", "note": "ぴ — хандакутэн" },
+        { "ja": "おちゃ", "ru": "чай", "note": "ちゃ — один слог" },
+        { "ja": "じしょ", "ru": "словарь" },
+        { "ja": "でんしゃ", "ru": "электричка" }
+      ] },
+      { "kind": "practice", "mode": "guided", "exerciseIds": ["ja.n5.ex.hira3-match-dakuten", "ja.n5.ex.hira3-choice-pa", "ja.n5.ex.hira3-type-gakusei"] },
+      { "kind": "practice", "mode": "independent", "exerciseIds": ["ja.n5.ex.hira3-choice-kya", "ja.n5.ex.hira3-choice-sho", "ja.n5.ex.hira3-type-denwa", "ja.n5.ex.hira3-type-ocha", "ja.n5.ex.hira3-type-jisho", "ja.n5.ex.hira3-type-densha", "ja.n5.ex.hira3-type-enpitsu"] },
+      { "kind": "summary", "body": "゛ — звонкий согласный, ゜ — «п», маленькие ゃゅょ сливаются с предыдущим знаком в один слог. Внимательно смотрите на размер знака." }
+    ]
+  },
+  {
+    "id": "ja.n5.lesson.hiragana-4",
+    "kind": "kana",
+    "title": "Хирагана 4: っ, долгие гласные, は/へ/を",
+    "estimatedMinutes": 15,
+    "skillIds": ["ja.n5.skill.kana-hiragana-special"],
+    "sections": [
+      { "kind": "goal", "body": "Различать на письме и на слух **удвоенные согласные** (きって), **долгие гласные** (おばあさん) и правильно читать частицы **は, へ, を**." },
+      { "kind": "theory", "title": "Моры", "body": "Японский ритм считает не слоги, а **моры** — равные по длине доли. Каждый знак хираганы (кроме маленьких ゃゅょ) — одна мора: が-っ-こ-う — четыре моры. Поэтому っ и долгая гласная тоже «занимают время»." },
+      { "kind": "theory", "title": "Маленькая っ", "body": "Маленькая **っ** перед согласным означает паузу и удвоение: きって kitte, ざっし zasshi. При наборе латиницей просто удвойте согласный: **kitte**.\n\nБольшая つ читается tsu: きつて — совсем другое." },
+      { "kind": "theory", "title": "Долгие гласные", "body": "- ряд a: + あ — おかあさん okaasan\n- ряд i: + い — おにいさん oniisan\n- ряд u: + う — すうがく suugaku\n- ряд e: обычно + い — せんせい sensei (иногда + え: おねえさん)\n- ряд o: обычно + う — がっこう gakkou (иногда + お: おおきい)\n\nДолгота меняет смысл: おばさん (тётя) ≠ おばあさん (бабушка)." },
+      { "kind": "theory", "title": "Частицы は, へ, を", "body": "Три знака читаются иначе, когда это **частицы**:\n\n- は → **wa**: わたしは wa\n- へ → **e**: にほんへ e\n- を → **o**: パンを o\n\nВнутри слов они читаются по таблице: はな hana, へや heya." },
+      { "kind": "examples", "title": "Примеры", "items": [
+        { "ja": "がっこう", "ru": "школа", "note": "gakkou: っ + долгое о" },
+        { "ja": "きって", "ru": "почтовая марка" },
+        { "ja": "おかあさん", "ru": "мама" },
+        { "ja": "わたしは がくせいです。", "ru": "Я студент.", "note": "は = wa" },
+        { "ja": "にほんへ いきます。", "ru": "Еду в Японию.", "note": "へ = e" }
+      ] },
+      { "kind": "practice", "mode": "guided", "exerciseIds": ["ja.n5.ex.hira4-choice-kitte", "ja.n5.ex.hira4-choice-wa", "ja.n5.ex.hira4-type-gakkou"] },
+      { "kind": "practice", "mode": "independent", "exerciseIds": ["ja.n5.ex.hira4-choice-obaasan", "ja.n5.ex.hira4-match-length", "ja.n5.ex.hira4-choice-e", "ja.n5.ex.hira4-multi-particles", "ja.n5.ex.hira4-type-zasshi", "ja.n5.ex.hira4-type-okaasan", "ja.n5.ex.hira4-type-sensei"] },
+      { "kind": "summary", "body": "Хирагана пройдена целиком. Главное: **っ** и долгая гласная — отдельные моры, без них слово меняется; частицы **は/へ/を** читаются wa/e/o. Дальше — катакана для заимствованных слов." }
+    ]
+  }
+]

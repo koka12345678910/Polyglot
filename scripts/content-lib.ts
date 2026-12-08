@@ -21,13 +21,31 @@ export interface SourcePack {
   media: Map<string, Uint8Array>
 }
 
-export function readSourcePack(dir: string): SourcePack {
-  const base = join(CONTENT_SRC, dir)
+/**
+ * Исходники пакета удобнее авторам, чем итоговый формат:
+ * - коллекцию можно разбить на файлы `exercises.json`, `exercises.ch2.json`… — они склеиваются по алфавиту;
+ * - `_defaults.json` задаёт общие поля по коллекциям ({"words": {"level": "N5"}}); поля элемента важнее.
+ * В собранный пакет попадают обычные полные файлы.
+ */
+export function readSourcePack(dir: string, root = CONTENT_SRC): SourcePack {
+  const base = join(root, dir)
   const manifestRaw = JSON.parse(readFileSync(join(base, 'manifest.json'), 'utf8')) as Record<string, unknown>
+  const defaultsPath = join(base, '_defaults.json')
+  const defaults = existsSync(defaultsPath) ? (JSON.parse(readFileSync(defaultsPath, 'utf8')) as Record<string, Record<string, unknown>>) : {}
+  const entries = readdirSync(base)
   const jsonFiles: Record<string, unknown> = {}
   for (const name of Object.keys(PACK_FILES)) {
-    const p = join(base, name)
-    if (existsSync(p)) jsonFiles[name] = JSON.parse(readFileSync(p, 'utf8'))
+    const stem = name.replace(/\.json$/, '')
+    const parts = entries.filter((f) => f === name || (f.startsWith(`${stem}.`) && f.endsWith('.json'))).sort()
+    if (!parts.length) continue
+    const items: unknown[] = []
+    for (const f of parts) {
+      const value = JSON.parse(readFileSync(join(base, f), 'utf8')) as unknown
+      if (!Array.isArray(value)) throw new Error(`${dir}/${f}: ожидается массив`)
+      items.push(...value)
+    }
+    const d = defaults[stem]
+    jsonFiles[name] = d ? items.map((it) => (it && typeof it === 'object' ? { ...d, ...(it as object) } : it)) : items
   }
   const media = new Map<string, Uint8Array>()
   const mediaDir = join(base, 'media')

@@ -12,7 +12,7 @@ import { totalXp } from '@/data/services/xpService'
 import { USER_TABLES } from '@/data/db'
 import { uuid } from '@/shared/lib/hash'
 import { loadSkillTree } from '@/features/skills/skillData'
-import { demoPackZip, installDemo, makeCtx, makeProfile } from '../helpers'
+import { demoPackZip, installDemo, makeCtx, makeProfile, sourcePackZip } from '../helpers'
 
 async function exercise(ctx: ReturnType<typeof makeCtx>['ctx'], id: string) {
   return (await ctx.db.exercises.get(id)) as Exercise
@@ -210,6 +210,43 @@ describe('Пакеты', () => {
     expect(await db.cards.count()).toBe(cardsBefore)
     expect(await db.skillProgress.count()).toBeGreaterThan(0)
     expect(await db.attempts.count()).toBe(1)
+  })
+
+  it('supersedes: курс N5 заменяет демо-пакет, сохраняя прогресс по общим ID', async () => {
+    const { ctx, db } = makeCtx()
+    await installDemo(ctx)
+    const profile = await makeProfile(ctx)
+    const ex = await exercise(ctx, 'ja.n5.ex.desu-choice-1')
+    await submitAttempt({ attemptId: uuid(), profile, exercise: ex, lessonId: null, sessionId: 's1', answer: { kind: 'choice', id: 'a' }, hintsUsed: 0, durationMs: 1 }, ctx)
+    await db.notes.add({ id: uuid(), profileId: profile.id, targetId: 'ja.n5.word.pan', text: 'заметка', updatedAt: new Date().toISOString() })
+    await addCardsForLesson(profile, ['ja.n5.word.pan'], [], 'ja', ctx)
+    const progressBefore = await db.skillProgress.toArray()
+    const cardsBefore = await db.cards.count()
+
+    const prep = await prepareImport(await sourcePackZip('ja.core.n5'), ctx)
+    expect(prep.ok).toBe(true)
+    expect(prep.report.issues.some((i) => i.code === 'supersedes')).toBe(true)
+    expect((await commitImport(prep, ctx)).ok).toBe(true)
+
+    // Запись демо-пакета удалена, общие ID теперь принадлежат курсу и не retired
+    expect(await db.packs.get('ja.demo.n5')).toBeUndefined()
+    expect((await db.packs.get('ja.core.n5'))!.version).toBe('0.1.0')
+    const lesson = (await db.lessons.get('ja.n5.lesson.intro'))!
+    expect(lesson.retired).toBeFalsy()
+    expect(lesson.packId).toBe('ja.core.n5')
+    expect((await db.exercises.get('ja.n5.ex.desu-choice-1'))!.retired).toBeFalsy()
+    // То, чего в курсе нет, помечено retired, а не удалено
+    expect((await db.topics.get('ja.n5.topic.intro-food'))!.retired).toBe(true)
+    expect((await db.exams.get('ja.n5.exam.boss-intro-food'))!.retired).toBe(true)
+    // Пользовательские данные не тронуты
+    expect(await db.skillProgress.toArray()).toEqual(progressBefore)
+    expect(await db.attempts.count()).toBe(1)
+    expect(await db.notes.count()).toBe(1)
+    expect(await db.cards.count()).toBe(cardsBefore)
+
+    // Повторная установка курса — обновление того же пакета, без новых предупреждений supersedes
+    const again = await prepareImport(await sourcePackZip('ja.core.n5'), ctx)
+    expect(again.report.issues.some((i) => i.code === 'supersedes')).toBe(false)
   })
 
   it('T13: тестовый уровень N3 и другой язык отображаются без хардкода', async () => {

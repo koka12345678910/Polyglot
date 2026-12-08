@@ -1,0 +1,47 @@
+[
+  {
+    "id": "ja.n5.lesson.food-2",
+    "kind": "grammar",
+    "title": "Группы глаголов: godan, ichidan, する, 来る",
+    "estimatedMinutes": 20,
+    "skillIds": ["ja.n5.skill.verb-groups", "ja.n5.skill.vocab-food", "ja.n5.skill.kanji-food"],
+    "wordIds": ["ja.n5.word.sakana", "ja.n5.word.niku", "ja.n5.word.yasai", "ja.n5.word.kudamono", "ja.n5.word.tamago", "ja.n5.word.gyuunyuu", "ja.n5.word.kau", "ja.n5.word.tsukuru", "ja.n5.word.suru", "ja.n5.word.kuru", "ja.n5.word.benkyou"],
+    "kanjiIds": ["ja.kanji.gyo"],
+    "sections": [
+      { "kind": "goal", "body": "Определять группу глагола по словарной форме и правильно образовывать **ます / ません** у любого глагола, включая исключения **する** и **来る**." },
+      { "kind": "theory", "title": "Три группы", "body": "- **Ichidan** (る-глаголы): оканчиваются на **-iru / -eru**. Убираем る: 食べる → 食べます.\n- **Godan** (う-глаголы): последний слог переходит в ряд «и»: 買う → 買**い**ます, 飲む → 飲**み**ます, 作る → 作**り**ます.\n- **Неправильные**: する → します, 来る(くる) → 来ます(**き**ます).\n\nСуществительное действия + する — тоже глагол: 勉強する → 勉強します «заниматься»." },
+      { "kind": "theory", "title": "Ловушка: る на конце", "body": "Не каждый глагол на る — ichidan. Смотрите на слог **перед** る:\n\n- -iru / -eru (食**べ**る, い**る**) — обычно ichidan\n- -aru / -uru / -oru (作る tsuk**u**ru, あ**る**) — godan: 作ります, あります\n\nЕсть godan-исключения на -iru/-eru (например 帰る かえる «возвращаться»), их учат по одному." },
+      { "kind": "examples", "title": "Примеры", "items": [
+        { "ja": "スーパーで {野菜|やさい}を {買|か}います。", "ru": "Покупаю овощи в супермаркете.", "note": "で — место действия (подробнее позже)." },
+        { "ja": "{母|はは}は {晩|ばん}ごはんを {作|つく}ります。", "ru": "Мама готовит ужин." },
+        { "ja": "{毎日|まいにち} {日本語|にほんご}を {勉強|べんきょう}します。", "ru": "Каждый день занимаюсь японским." },
+        { "ja": "{田中|たなか}さんは {来|き}ません。", "ru": "Танака не придёт." }
+      ] },
+      { "kind": "practice", "mode": "guided", "exerciseIds": ["ja.n5.ex.vg-match-masu", "ja.n5.ex.vg-choice-tsukuru", "ja.n5.ex.vocab-food2-match", "ja.n5.ex.kanji-gyo"] },
+      { "kind": "practice", "mode": "independent", "exerciseIds": ["ja.n5.ex.vg-conj-kau", "ja.n5.ex.vg-conj-tsukuru", "ja.n5.ex.vg-conj-suru", "ja.n5.ex.vg-conj-kuru-neg", "ja.n5.ex.vg-fill-neg", "ja.n5.ex.food2-understand", "ja.n5.ex.reading-kudamono", "ja.n5.ex.reading-gyuunyuu", "ja.n5.ex.reading-sakana-kanji"] },
+      { "kind": "summary", "body": "Ichidan: **る → ます**. Godan: **u → i + ます**. する → **します**, 来る → **来(き)ます**. Если сомневаетесь, проверьте глагол в словаре: там указана группа." }
+    ]
+  },
+  {
+    "id": "ja.n5.lesson.food-3",
+    "kind": "grammar",
+    "title": "Приглашения: ～ませんか, ～ましょう",
+    "estimatedMinutes": 20,
+    "skillIds": ["ja.n5.skill.masenka-mashou", "ja.n5.skill.reading-dialogue", "ja.n5.skill.vocab-food"],
+    "wordIds": ["ja.n5.word.asagohan", "ja.n5.word.hirugohan", "ja.n5.word.bangohan", "ja.n5.word.isshoni"],
+    "sections": [
+      { "kind": "goal", "body": "Приглашать (**～ませんか**), предлагать (**～ましょう**) и вежливо отвечать на приглашение." },
+      { "kind": "theory", "title": "～ませんか — приглашение", "body": "ます-основа + **ませんか**: 食べ**ませんか** — «не поесть ли нам?». Хотя форма отрицательная, это мягкое приглашение, оставляющее собеседнику свободу отказаться." },
+      { "kind": "theory", "title": "～ましょう и ～ましょうか", "body": "- ます-основа + **ましょう** — «давайте!»: 食べましょう. Часто это ответ на ～ませんか.\n- ます-основа + **ましょうか** — «может, сделаем…? / давайте я…»: 何を食べましょうか «что будем есть?»\n\nОтказывают косвенно: すみません、ちょっと… — «извините, немного (неудобно)…»." },
+      { "kind": "examples", "title": "Примеры", "items": [
+        { "ja": "いっしょに {昼|ひる}ごはんを {食|た}べませんか。", "ru": "Не пообедать ли нам вместе?" },
+        { "ja": "いいですね。{食|た}べましょう。", "ru": "Отлично. Давайте." },
+        { "ja": "{何|なに}を {飲|の}みましょうか。", "ru": "Что будем пить?" },
+        { "ja": "すみません、ちょっと…。", "ru": "Извините, (мне) не совсем удобно…", "note": "Мягкий отказ без слова «нет»." }
+      ] },
+      { "kind": "practice", "mode": "guided", "exerciseIds": ["ja.n5.ex.mm-choice-invite", "ja.n5.ex.mm-understand", "ja.n5.ex.vocab-meals-match"] },
+      { "kind": "practice", "mode": "independent", "exerciseIds": ["ja.n5.ex.mm-conj-nomimasenka", "ja.n5.ex.mm-reorder", "ja.n5.ex.mm-answer", "ja.n5.ex.mm-multi", "ja.n5.ex.mm-translate", "ja.n5.ex.dialogue-q3", "ja.n5.ex.dialogue-q4", "ja.n5.ex.food3-speaking"] },
+      { "kind": "summary", "body": "**～ませんか** — пригласить, **～ましょう** — согласиться или предложить «давайте», **～ましょうか** — спросить «может, …?». Отказ — мягкий: すみません、ちょっと…" }
+    ]
+  }
+]

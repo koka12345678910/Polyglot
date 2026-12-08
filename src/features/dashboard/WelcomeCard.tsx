@@ -6,18 +6,18 @@ import { updateProfile } from '@/data/services/profileService'
 import { requestPersistence } from '@/platform/storage'
 import { Button, Card, ErrorBox, Notice } from '@/shared/ui/kit'
 
-export const DEMO_PACK_URL = `${import.meta.env.BASE_URL}packs/ja.demo.n5.zip`
+export const CORE_PACK_URL = `${import.meta.env.BASE_URL}packs/ja.core.n5.zip`
 
 export function WelcomeCard() {
   const profile = useProfile()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  const installDemo = async () => {
+  const installCore = async () => {
     setBusy(true)
     setError(null)
     try {
-      const bytes = await fetchPack(DEMO_PACK_URL)
+      const bytes = await fetchPack(CORE_PACK_URL)
       const prep = await prepareImport(bytes)
       if (!prep.ok) {
         setError(prep.report.issues.filter((i) => i.level === 'error').map((i) => i.message).join('; ') || 'Пакет не прошёл проверку')
@@ -57,10 +57,10 @@ export function WelcomeCard() {
       <Card>
         <h2 className="mb-2 font-semibold">1. Установите учебный пакет</h2>
         <p className="mb-3 text-sm text-muted">
-          Демо-пакет N5: 2 урока, 12 слов, 5 кандзи, частицы は и を. Это проверочный срез движка: материалы помечены как черновик и ещё не проверены специалистом.
+          Курс N5, часть 1: хирагана, катакана и первые тематические главы. Материалы — черновик: написаны для проекта и ещё не проверены специалистом. Аудио пока нет.
         </p>
-        <Button variant="primary" block disabled={busy} onClick={() => void installDemo()}>
-          {busy ? 'Устанавливаем…' : 'Установить демо-пакет N5 (≈15 КБ)'}
+        <Button variant="primary" block disabled={busy} onClick={() => void installCore()}>
+          {busy ? 'Устанавливаем…' : 'Установить курс N5 (≈70 КБ)'}
         </Button>
         <p className="mt-2 text-center text-sm">
           или{' '}
