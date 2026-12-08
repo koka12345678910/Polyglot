@@ -72,8 +72,11 @@ npm run preview
 Приложение — статические файлы, нужен любой HTTPS-хостинг. Для GitHub Pages в подпапке `/<репозиторий>/`:
 
 1. На GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-2. **Actions → Deploy to GitHub Pages → Run workflow**. Workflow `.github/workflows/deploy-pages.yml` запускается только вручную: сам он ничего не публикует. Он собирает проект с `BASE_PATH=/<имя репозитория>/` и выкладывает `dist/`.
-3. Адрес будет вида `https://<пользователь>.github.io/<репозиторий>/`.
+2. Workflow `.github/workflows/deploy-pages.yml` запускается после каждого push в `main` и вручную (**Actions → Deploy to GitHub Pages → Run workflow**). Он прогоняет lint, typecheck, unit-тесты и проверку контента, собирает проект с `BASE_PATH=/<имя репозитория>/` и выкладывает `dist/`. Если проверка упала, публикации нет.
+3. Адрес будет вида `https://<пользователь>.github.io/<репозиторий>/`, для этого репозитория — `https://koka12345678910.github.io/Polyglot/`.
+4. Открытое приложение подхватывает новую версию само, но не посреди урока: обновление предлагается после сохранения.
+
+Учебные данные хранятся только на устройстве (IndexedDB), на сервер ничего не отправляется. Сайт на GitHub Pages общий для всех, у кого есть ссылка, но прогресс у каждого свой и локальный.
 
 Ручная сборка под подпапку (PowerShell):
 

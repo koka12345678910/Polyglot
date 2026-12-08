@@ -1,8 +1,11 @@
-# Публикация на GitHub Pages запускается только вручную (Actions → Run workflow).
+# Публикация на GitHub Pages: автоматически после push в main (если проверки прошли)
+# и вручную (Actions → Deploy to GitHub Pages → Run workflow).
 # Перед первым запуском: Settings → Pages → Source: GitHub Actions.
 name: Deploy to GitHub Pages
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -24,6 +27,9 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test
       - run: npm run content:validate
       - run: npm run build
         env:
